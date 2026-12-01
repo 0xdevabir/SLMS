@@ -29,7 +29,7 @@ Book *addBook(int id, const char *title, const char *author, int total, int avai
         bookHead = node;
     } else {
         Book *temp = bookHead;
-        while (temp->next != NULL) {
+        while (temp->next != NULL) {  
             temp = temp->next;
         }
         temp->next = node;
