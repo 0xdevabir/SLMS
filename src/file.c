@@ -44,9 +44,9 @@ void saveAll(void)
         fclose(f);
     }
 
-    f = fopen(HISTORY_FILE, "w");
+    f = fopen(REPORT_FILE, "w");
     if (f != NULL) {
-        History *h = historyTop;
+        Report *h = reportTop;
         while (h != NULL) {
             fprintf(f, "%s|%d|%s|%s\n", h->username, h->bookId, h->action, h->date);
             h = h->next;
@@ -109,11 +109,11 @@ int loadAll(void)
         fclose(f);
     }
 
-    f = fopen(HISTORY_FILE, "r");
+    f = fopen(REPORT_FILE, "r");
     if (f != NULL) {
-        History *last = NULL;
+        Report *last = NULL;
         while (fgets(line, sizeof(line), f)) {
-            History *node = newNode(sizeof(History));
+            Report *node = newNode(sizeof(Report));
             if (sscanf(line, "%29[^|]|%d|%9[^|]|%19[^\n]",
                        node->username, &node->bookId, node->action, node->date) != 4) {
                 free(node);
@@ -121,7 +121,7 @@ int loadAll(void)
             }
             node->next = NULL;
             if (last == NULL) {
-                historyTop = node;
+                reportTop = node;
             } else {
                 last->next = node;
             }

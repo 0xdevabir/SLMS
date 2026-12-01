@@ -10,7 +10,7 @@ void studentMenu(void)
         printf("4. My requests\n");
         printf("5. My loans\n");
         printf("6. Return a book\n");
-        printf("7. My history\n");
+        printf("7. My report\n");
         printf("0. Logout\n");
 
         switch (readInt("Choice: ")) {
@@ -33,7 +33,7 @@ void studentMenu(void)
                 returnBook();
                 break;
             case 7:
-                showHistory(currentUser->username);
+                showUserReport(currentUser->username);
                 break;
             case 0:
                 return;
@@ -53,7 +53,7 @@ void staffMenu(void)
         printf("3. View requests\n");
         printf("4. Approve / reject\n");
         printf("5. View loans\n");
-        printf("6. View history\n");
+        printf("6. Reports\n");
         printf("0. Logout\n");
 
         switch (readInt("Choice: ")) {
@@ -73,7 +73,7 @@ void staffMenu(void)
                 showLoans(NULL);
                 break;
             case 6:
-                showHistory(NULL);
+                reportsMenu();
                 break;
             case 0:
                 return;
@@ -93,7 +93,7 @@ void librarianMenu(void)
         printf("3. View requests\n");
         printf("4. Approve / reject\n");
         printf("5. View loans\n");
-        printf("6. View history\n");
+        printf("6. Reports\n");
         printf("7. Register user\n");
         printf("8. Delete user\n");
         printf("9. Show users\n");
@@ -118,7 +118,7 @@ void librarianMenu(void)
                 showLoans(NULL);
                 break;
             case 6:
-                showHistory(NULL);
+                reportsMenu();
                 break;
             case 7:
                 registerUser();
@@ -141,5 +141,39 @@ void librarianMenu(void)
                 printf("Invalid choice.\n");
         }
         saveAll();
+    }
+}
+
+void reportsMenu(void)
+{
+    char username[30];
+
+    while (1) {
+        printf("\n===== REPORTS =====\n");
+        printf("1. Library summary\n");
+        printf("2. Most borrowed books\n");
+        printf("3. User report\n");
+        printf("4. Activity log\n");
+        printf("0. Back\n");
+
+        switch (readInt("Choice: ")) {
+            case 1:
+                showLibrarySummary();
+                break;
+            case 2:
+                showPopularBooks();
+                break;
+            case 3:
+                readLine("Username: ", username, sizeof(username));
+                showUserReport(username);
+                break;
+            case 4:
+                showActivityLog(NULL);
+                break;
+            case 0:
+                return;
+            default:
+                printf("Invalid choice.\n");
+        }
     }
 }

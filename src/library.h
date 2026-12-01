@@ -18,7 +18,7 @@
 #define USER_FILE    "users.txt"
 #define REQUEST_FILE "requests.txt"
 #define LOAN_FILE    "loans.txt"
-#define HISTORY_FILE "history.txt"
+#define REPORT_FILE  "reports.txt"
 
 typedef struct Book {
     int  id;
@@ -52,13 +52,13 @@ typedef struct Loan {
     struct Loan *next;
 } Loan;
 
-typedef struct History {
+typedef struct Report {
     char username[30];
     int  bookId;
     char action[10];
     char date[20];
-    struct History *next;
-} History;
+    struct Report *next;
+} Report;
 
 extern Book    *bookHead;
 extern int      nextBookId;
@@ -69,7 +69,7 @@ extern Request *queueRear;
 extern int      nextRequestId;
 extern Loan    *loanHead;
 extern int      nextLoanId;
-extern History *historyTop;
+extern Report  *reportTop;
 
 void  readLine(const char *prompt, char *buf, int size);
 int   readInt(const char *prompt);
@@ -106,8 +106,12 @@ int   userHasActiveLoans(const char *username);
 void  showLoans(const char *username);
 void  returnBook(void);
 
-void  pushHistory(const char *username, int bookId, const char *action, const char *date);
-void  showHistory(const char *username);
+void  pushReport(const char *username, int bookId, const char *action, const char *date);
+int   countActions(const char *username, int bookId, const char *action);
+void  showActivityLog(const char *username);
+void  showLibrarySummary(void);
+void  showPopularBooks(void);
+void  showUserReport(const char *username);
 
 void  saveAll(void);
 int   loadAll(void);
@@ -116,5 +120,6 @@ void  createDefaultData(void);
 void  studentMenu(void);
 void  staffMenu(void);
 void  librarianMenu(void);
+void  reportsMenu(void);
 
 #endif

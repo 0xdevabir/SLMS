@@ -102,7 +102,7 @@ void processRequests(void)
                 {
                     char date[20];
                     getDate(date, sizeof(date));
-                    pushHistory(r->username, r->bookId, "BORROW", date);
+                    pushReport(r->username, r->bookId, "BORROW", date);
                 }
                 printf("Approved. Book is now borrowed.\n");
                 free(r);

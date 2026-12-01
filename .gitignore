@@ -5,7 +5,7 @@ books.txt
 users.txt
 requests.txt
 loans.txt
-history.txt
+reports.txt
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/

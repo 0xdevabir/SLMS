@@ -104,7 +104,7 @@ void returnBook(void)
     {
         char date[20];
         getDate(date, sizeof(date));
-        pushHistory(currentUser->username, loan->bookId, "RETURN", date);
+        pushReport(currentUser->username, loan->bookId, "RETURN", date);
     }
     printf("Book returned. Thank you!\n");
 }

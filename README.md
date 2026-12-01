@@ -8,14 +8,14 @@ Uses linked lists, a queue, a stack, file I/O, and switch menus.
 |---|---|
 | Singly linked list | books, users, loans |
 | Queue (linked) | borrow requests |
-| Stack (linked) | borrow / return history |
+| Stack (linked) | reports (borrow / return activity log) |
 
 ## Simple flow
 
 1. Student requests a book → goes into the **queue**
 2. Staff/librarian **approves** → book is borrowed (loan list)
 3. Student **returns** the book
-4. Each borrow/return is pushed on the **history stack**
+4. Each borrow/return is pushed on the **reports stack**; staff/librarian get a Reports menu (library summary, most borrowed books, user report, activity log)
 
 No cart. No separate check-out step. Only two loan statuses: Borrowed / Returned.
 
@@ -31,7 +31,7 @@ No cart. No separate check-out step. Only two loan statuses: Borrowed / Returned
 | `user.c` | user linked list, login |
 | `request.c` | request queue, approve / reject |
 | `loan.c` | loans, return book |
-| `history.c` | history stack |
+| `report.c` | reports stack + summary, popular books, user report |
 | `file.c` | save / load |
 
 ## Build and run
@@ -44,7 +44,7 @@ gcc *.c -o library
 
 First login: `admin` / `admin123` (created on first run with sample books).
 
-Data files: `books.txt`, `users.txt`, `requests.txt`, `loans.txt`, `history.txt`.
+Data files: `books.txt`, `users.txt`, `requests.txt`, `loans.txt`, `reports.txt`.
 Delete them to start fresh.
 
 Team starter (partial work) is in `starter/`.
