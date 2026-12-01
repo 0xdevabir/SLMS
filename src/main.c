@@ -2,6 +2,8 @@
 
 int main(void)
 {
+    int choice;
+
     if (loadAll() == 1) {
         createDefaultData();
     }
@@ -13,7 +15,13 @@ int main(void)
         printf("1. Login\n");
         printf("0. Exit\n");
 
-        switch (readInt("Choice: ")) {
+        printf("Choice: ");
+        if (scanf("%d", &choice) != 1) {   // letters typed instead of a number
+            while (getchar() != '\n');      // throw the wrong input away
+            choice = -1;
+        }
+
+        switch (choice) {
             case 1:
                 login();
                 break;

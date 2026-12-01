@@ -6,7 +6,7 @@ int nextRequestId = 1;
 
 void enqueue(int id, const char *username, int bookId)
 {
-    Request *node = newNode(sizeof(Request));
+    Request *node = malloc(sizeof(Request));
     node->id = id;
     strcpy(node->username, username);
     node->bookId = bookId;
@@ -66,7 +66,9 @@ void showRequests(const char *username)
 
 void requestBook(void)
 {
-    int id = readInt("Book ID to request: ");
+    int id = 0;
+    printf("Book ID to request: ");
+    scanf("%d", &id);
     Book *b = findBook(id);
 
     if (b == NULL) {
@@ -80,6 +82,8 @@ void requestBook(void)
 
 void processRequests(void)
 {
+    int choice;
+
     while (queueFront != NULL) {
         Request *r = queueFront;
         Book *b = findBook(r->bookId);
@@ -90,7 +94,13 @@ void processRequests(void)
         printf("Available: %d\n", b ? b->available : 0);
         printf("1. Approve   2. Reject   0. Stop\n");
 
-        switch (readInt("Choice: ")) {
+        printf("Choice: ");
+        if (scanf("%d", &choice) != 1) {   // letters typed instead of a number
+            while (getchar() != '\n');      // throw the wrong input away
+            choice = -1;
+        }
+
+        switch (choice) {
             case 1:
                 if (b == NULL || b->available == 0) {
                     printf("No copy available.\n");
@@ -99,11 +109,7 @@ void processRequests(void)
                 r = dequeue();
                 b->available--;
                 addLoan(nextLoanId, r->username, r->bookId, STATUS_BORROWED);
-                {
-                    char date[20];
-                    getDate(date, sizeof(date));
-                    pushReport(r->username, r->bookId, "BORROW", date);
-                }
+                pushReport(r->username, r->bookId, "BORROW");
                 printf("Approved. Book is now borrowed.\n");
                 free(r);
                 break;

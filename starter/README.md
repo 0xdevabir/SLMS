@@ -6,7 +6,6 @@ Each person works on their own files.
 
 Abir
 - library.h
-- utils.c
 - book.c
 - user.c
 

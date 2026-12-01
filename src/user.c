@@ -17,7 +17,7 @@ User *findUser(const char *username)
 
 void addUser(const char *username, const char *password, const char *name, int role)
 {
-    User *node = newNode(sizeof(User));
+    User *node = malloc(sizeof(User));
     strcpy(node->username, username);
     strcpy(node->password, password);
     strcpy(node->name, name);
@@ -64,8 +64,14 @@ void showAllUsers(void)
 
     User *temp = userHead;
     while (temp != NULL) {
-        printf("%-15s %-25.25s %-10s\n",
-               temp->username, temp->name, roleName(temp->role));
+        printf("%-15s %-25.25s ", temp->username, temp->name);
+        if (temp->role == ROLE_STUDENT) {
+            printf("Student\n");
+        } else if (temp->role == ROLE_STAFF) {
+            printf("Staff\n");
+        } else {
+            printf("Librarian\n");
+        }
         temp = temp->next;
     }
 }
@@ -76,19 +82,24 @@ void registerUser(void)
     int role;
 
     printf("1. Student   2. Staff\n");
-    role = readInt("Choice: ");
+    role = 0;
+    printf("Choice: ");
+    scanf("%d", &role);
     if (role != ROLE_STUDENT && role != ROLE_STAFF) {
         printf("Invalid role.\n");
         return;
     }
 
-    readLine("Username: ", username, sizeof(username));
+    printf("Username: ");
+    scanf(" %29[^\n]", username);
     if (findUser(username) != NULL) {
         printf("Username already taken.\n");
         return;
     }
-    readLine("Password: ", password, sizeof(password));
-    readLine("Full name: ", name, sizeof(name));
+    printf("Password: ");
+    scanf(" %29[^\n]", password);
+    printf("Full name: ");
+    scanf(" %59[^\n]", name);
 
     addUser(username, password, name, role);
     printf("User registered.\n");
@@ -99,7 +110,8 @@ void removeUser(void)
     char username[30];
 
     showAllUsers();
-    readLine("Username to delete: ", username, sizeof(username));
+    printf("Username to delete: ");
+    scanf(" %29[^\n]", username);
 
     User *u = findUser(username);
     if (u == NULL) {
@@ -127,8 +139,10 @@ void login(void)
 {
     char username[30], password[30];
 
-    readLine("Username: ", username, sizeof(username));
-    readLine("Password: ", password, sizeof(password));
+    printf("Username: ");
+    scanf(" %29[^\n]", username);
+    printf("Password: ");
+    scanf(" %29[^\n]", password);
 
     User *u = findUser(username);
     if (u == NULL || strcmp(u->password, password) != 0) {
@@ -137,7 +151,7 @@ void login(void)
     }
 
     currentUser = u;
-    printf("\nWelcome, %s (%s)\n", u->name, roleName(u->role));
+    printf("\nWelcome, %s\n", u->name);
 
     if (u->role == ROLE_STUDENT) {
         studentMenu();

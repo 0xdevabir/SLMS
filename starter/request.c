@@ -16,7 +16,7 @@ int nextRequestId = 1;
 
 void enqueue(int id, const char *username, int bookId)
 {
-    Request *node = newNode(sizeof(Request));
+    Request *node = malloc(sizeof(Request));
     node->id = id;
     strcpy(node->username, username);
     node->bookId = bookId;
@@ -55,7 +55,9 @@ void showRequests(const char *username)
 
 void requestBook(void)
 {
-    int id = readInt("Book ID to request: ");
+    int id = 0;
+    printf("Book ID to request: ");
+    scanf("%d", &id);
     Book *b = findBook(id);
 
     if (b == NULL) {

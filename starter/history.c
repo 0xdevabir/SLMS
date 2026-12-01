@@ -10,13 +10,14 @@ What we will do in this file:
 
 History *historyTop = NULL;
 
-void pushHistory(const char *username, int bookId, const char *action, const char *date)
+void pushHistory(const char *username, int bookId, const char *action)
 {
-    History *node = newNode(sizeof(History));
+    History *node = malloc(sizeof(History));
     strcpy(node->username, username);
     node->bookId = bookId;
     strcpy(node->action, action);
-    strcpy(node->date, date);
+    time_t now = time(NULL);   // current time
+    strftime(node->date, sizeof(node->date), "%Y-%m-%d %H:%M", localtime(&now));
     node->next = historyTop;
     historyTop = node;
 }

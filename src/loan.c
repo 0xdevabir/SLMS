@@ -5,7 +5,7 @@ int nextLoanId = 1;
 
 void addLoan(int id, const char *username, int bookId, int status)
 {
-    Loan *node = newNode(sizeof(Loan));
+    Loan *node = malloc(sizeof(Loan));
     node->id = id;
     strcpy(node->username, username);
     node->bookId = bookId;
@@ -83,7 +83,9 @@ void returnBook(void)
 {
     showLoans(currentUser->username);
 
-    int id = readInt("Loan ID to return: ");
+    int id = 0;
+    printf("Loan ID to return: ");
+    scanf("%d", &id);
     Loan *loan = findLoan(id);
 
     if (loan == NULL || strcmp(loan->username, currentUser->username) != 0) {
@@ -101,10 +103,6 @@ void returnBook(void)
         b->available++;
     }
 
-    {
-        char date[20];
-        getDate(date, sizeof(date));
-        pushReport(currentUser->username, loan->bookId, "RETURN", date);
-    }
+    pushReport(currentUser->username, loan->bookId, "RETURN");
     printf("Book returned. Thank you!\n");
 }

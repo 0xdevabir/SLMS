@@ -12,6 +12,8 @@ What we will do in this file:
 
 void studentMenu(void)
 {
+    int choice;
+
     while (1) {
         printf("\n===== STUDENT MENU =====\n");
         printf("1. Show all books\n");
@@ -23,7 +25,13 @@ void studentMenu(void)
         printf("7. My history\n");
         printf("0. Logout\n");
 
-        switch (readInt("Choice: ")) {
+        printf("Choice: ");
+        if (scanf("%d", &choice) != 1) {   // letters typed instead of a number
+            while (getchar() != '\n');      // throw the wrong input away
+            choice = -1;
+        }
+
+        switch (choice) {
             case 1:
                 showAllBooks();
                 break;
@@ -51,6 +59,8 @@ void studentMenu(void)
 
 void staffMenu(void)
 {
+    int choice;
+
     while (1) {
         printf("\n===== STAFF MENU =====\n");
         printf("1. Show all books\n");
@@ -61,7 +71,13 @@ void staffMenu(void)
         printf("6. View history\n");
         printf("0. Logout\n");
 
-        switch (readInt("Choice: ")) {
+        printf("Choice: ");
+        if (scanf("%d", &choice) != 1) {   // letters typed instead of a number
+            while (getchar() != '\n');      // throw the wrong input away
+            choice = -1;
+        }
+
+        switch (choice) {
             case 1:
                 showAllBooks();
                 break;
@@ -86,6 +102,8 @@ void staffMenu(void)
 
 void librarianMenu(void)
 {
+    int choice;
+
     while (1) {
         printf("\n===== LIBRARIAN MENU =====\n");
         printf("1. Show all books\n");
@@ -101,7 +119,13 @@ void librarianMenu(void)
         printf("11. Delete book\n");
         printf("0. Logout\n");
 
-        switch (readInt("Choice: ")) {
+        printf("Choice: ");
+        if (scanf("%d", &choice) != 1) {   // letters typed instead of a number
+            while (getchar() != '\n');      // throw the wrong input away
+            choice = -1;
+        }
+
+        switch (choice) {
             case 1:
                 showAllBooks();
                 break;

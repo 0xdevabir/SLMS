@@ -2,13 +2,14 @@
 
 Report *reportTop = NULL;
 
-void pushReport(const char *username, int bookId, const char *action, const char *date)
+void pushReport(const char *username, int bookId, const char *action)
 {
-    Report *node = newNode(sizeof(Report));
+    Report *node = malloc(sizeof(Report));
     strcpy(node->username, username);
     node->bookId = bookId;
     strcpy(node->action, action);
-    strcpy(node->date, date);
+    time_t now = time(NULL);   // current time
+    strftime(node->date, sizeof(node->date), "%Y-%m-%d %H:%M", localtime(&now));
     node->next = reportTop;
     reportTop = node;
 }
@@ -161,7 +162,13 @@ void showUserReport(const char *username)
 
     printf("\n===== REPORT: %s =====\n", u->name);
     printf("Username           : %s\n", u->username);
-    printf("Role               : %s\n", roleName(u->role));
+    if (u->role == ROLE_STUDENT) {
+        printf("Role               : Student\n");
+    } else if (u->role == ROLE_STAFF) {
+        printf("Role               : Staff\n");
+    } else {
+        printf("Role               : Librarian\n");
+    }
     printf("Books borrowed     : %d\n", countActions(username, 0, "BORROW"));
     printf("Books returned     : %d\n", countActions(username, 0, "RETURN"));
     printf("Holding now        : %d\n", holding);

@@ -16,7 +16,7 @@ int nextLoanId = 1;
 
 void addLoan(int id, const char *username, int bookId, int status)
 {
-    Loan *node = newNode(sizeof(Loan));
+    Loan *node = malloc(sizeof(Loan));
     node->id = id;
     strcpy(node->username, username);
     node->bookId = bookId;

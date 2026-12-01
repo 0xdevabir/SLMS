@@ -14,7 +14,6 @@ What we will do in this file:
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
 #include <time.h>
 
 #define ROLE_STUDENT   1
@@ -81,13 +80,6 @@ extern Loan    *loanHead;
 extern int      nextLoanId;
 extern History *historyTop;
 
-void  readLine(const char *prompt, char *buf, int size);
-int   readInt(const char *prompt);
-int   containsIgnoreCase(const char *text, const char *word);
-void  getDate(char *buf, int size);
-void *newNode(int size);
-const char *roleName(int role);
-
 Book *findBook(int id);
 Book *addBook(int id, const char *title, const char *author, int total, int available);
 int   deleteBookNode(int id);
@@ -116,7 +108,7 @@ int   userHasActiveLoans(const char *username);
 void  showLoans(const char *username);
 void  returnBook(void);
 
-void  pushHistory(const char *username, int bookId, const char *action, const char *date);
+void  pushHistory(const char *username, int bookId, const char *action);
 void  showHistory(const char *username);
 
 void  saveAll(void);

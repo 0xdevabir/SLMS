@@ -113,7 +113,7 @@ int loadAll(void)
     if (f != NULL) {
         Report *last = NULL;
         while (fgets(line, sizeof(line), f)) {
-            Report *node = newNode(sizeof(Report));
+            Report *node = malloc(sizeof(Report));
             if (sscanf(line, "%29[^|]|%d|%9[^|]|%19[^\n]",
                        node->username, &node->bookId, node->action, node->date) != 4) {
                 free(node);

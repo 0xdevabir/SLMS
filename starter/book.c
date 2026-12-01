@@ -28,7 +28,7 @@ Book *findBook(int id)
 
 Book *addBook(int id, const char *title, const char *author, int total, int available)
 {
-    Book *node = newNode(sizeof(Book));
+    Book *node = malloc(sizeof(Book));
     node->id = id;
     strcpy(node->title, title);
     strcpy(node->author, author);
@@ -81,12 +81,13 @@ void searchBooks(void)
     char key[100];
     int found = 0;
 
-    readLine("Search title or author: ", key, sizeof(key));
+    printf("Search title or author: ");
+    scanf(" %99[^\n]", key);
 
     Book *temp = bookHead;
     while (temp != NULL) {
-        if (containsIgnoreCase(temp->title, key) ||
-            containsIgnoreCase(temp->author, key)) {
+        if (strstr(temp->title, key) != NULL ||
+            strstr(temp->author, key) != NULL) {
             if (found == 0) {
                 printf("\n%-5s %-30s %-20s %-6s %-6s\n", "ID", "Title", "Author", "Total", "Avail");
                 printf("--------------------------------------------------------------------\n");
@@ -109,9 +110,13 @@ void newBook(void)
     char author[60];
     int copies;
 
-    readLine("Title: ", title, sizeof(title));
-    readLine("Author: ", author, sizeof(author));
-    copies = readInt("Copies: ");
+    printf("Title: ");
+    scanf(" %99[^\n]", title);
+    printf("Author: ");
+    scanf(" %59[^\n]", author);
+    copies = 0;
+    printf("Copies: ");
+    scanf("%d", &copies);
 
     if (copies <= 0) {
         printf("Copies must be at least 1.\n");
