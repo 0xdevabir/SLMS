@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Library Management System — Mini Lab Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1b1b; --text:#2a2f2f; --muted:#626b6a; --rule:#d6dad9; --soft:#f4f5f4;
+  --dark:#2f3737; --sage:#5f7a57; --sage-l:#a8bca1; --sage-s:#e8eee5;
+  --sans:"Geist","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,monospace;
+}
+code, pre, pre *, .tc, .tcg, .tcw{ font-variant-ligatures:none !important; font-feature-settings:"liga" 0, "calt" 0 !important; }
+@page{
+  size:Letter; margin:20mm 21mm 20mm 21mm;
+  @top-center{ content:"CSE124 – DATA STRUCTURE LAB  |  SMART LIBRARY MANAGEMENT SYSTEM"; font:500 7pt "Geist",sans-serif; color:#8a9291; letter-spacing:.06em; }
+  @bottom-center{ content:"Daffodil International University  •  Section 71_E1  •  10"; font:400 8pt "Geist",sans-serif; color:#4a5252; }
+  @bottom-right{ content:counter(page); font:600 8.5pt "Geist",sans-serif; color:#1b1b1b; }
+}
+@page cover{ margin:0; @top-center{content:none} @bottom-center{content:none} @bottom-right{content:none} }
+*{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ margin:0; background:#fff; }
+body{ font:400 10pt/1.6 var(--sans); color:var(--text); }
+@media screen{ body{ max-width:216mm; margin:0 auto; } .sheet{ padding:20mm 21mm; } .cover{ padding:0; } }
+
+/* ---------- cover (same content & order as original) ---------- */
+.cover{ page:cover; width:215.9mm; height:279.4mm; display:flex; flex-direction:column; align-items:center; text-align:center; padding:30mm 24mm 22mm; break-after:page; }
+.cover h1{ font:700 23pt/1.15 var(--sans); color:var(--ink); margin:0; letter-spacing:-.01em; }
+.cover .rule{ width:22mm; height:2px; background:var(--sage); margin:7mm auto 0; }
+.cover .sb{ margin-top:17mm; font:600 11.5pt var(--sans); color:var(--ink); }
+.cover table.ids{ margin:4mm auto 0; border-collapse:collapse; font-size:10pt; width:96mm; }
+.cover table.ids th{ font:600 9.5pt var(--sans); color:var(--ink); border-bottom:1.2px solid var(--ink); padding:2mm 4mm; text-align:center; background:none; }
+.cover table.ids td{ padding:1.6mm 4mm; border-bottom:1px solid var(--rule); text-align:center; color:var(--text); }
+.cover table.ids tr:last-child td{ border-bottom:1.2px solid var(--ink); }
+.cover .kind{ margin-top:13mm; font:700 11.5pt var(--sans); letter-spacing:.06em; color:var(--ink); }
+.cover .ful{ margin-top:3mm; font:400 11pt/1.5 var(--sans); color:var(--text); }
+.cover .ful b{ font-weight:600; color:var(--ink); }
+.cover img{ width:37mm; margin-top:auto; }
+.cover .uni{ margin-top:9mm; font:700 13pt var(--sans); letter-spacing:.04em; color:var(--ink); }
+.cover .city{ margin-top:1.5mm; font:600 11pt var(--sans); color:var(--ink); }
+.cover .date{ margin-top:1mm; font:500 9.5pt var(--sans); color:var(--muted); }
+
+/* ---------- declaration ---------- */
+.decl h2.center{ text-align:center; font:700 15pt var(--sans); letter-spacing:.06em; color:var(--ink); margin:2mm 0 7mm; }
+.decl p{ text-align:justify; }
+.decl .lbl{ font:600 10pt var(--sans); color:var(--ink); margin:11mm 0 0; }
+.sign{ display:inline-block; text-align:left; margin-top:13mm; }
+.sign .line{ width:58mm; border-top:1px solid var(--ink); margin-bottom:2mm; }
+.sign b{ display:block; color:var(--ink); font-weight:600; }
+.sign span{ display:block; font-size:9.3pt; color:var(--text); line-height:1.5; }
+.signs{ display:grid; grid-template-columns:1fr 1fr; row-gap:4mm; margin-top:2mm; text-align:center; }
+.signs .sign{ text-align:center; margin-top:14mm; }
+.signs .sign .line{ margin:0 auto 2mm; width:50mm; }
+.signs .first{ grid-column:1 / span 2; }
+
+/* ---------- headings ---------- */
+.chapter{ break-before:page; }
+h1.ch{ font:700 16pt/1.2 var(--sans); color:var(--ink); margin:0 0 1.5mm; letter-spacing:.01em; }
+h1.ch + .bar{ width:16mm; height:2.5px; background:var(--sage); margin-bottom:4mm; }
+.chintro{ color:var(--muted); margin:0 0 5mm; }
+h2{ font:600 12.2pt/1.3 var(--sans); color:var(--ink); margin:7mm 0 2mm; break-after:avoid; break-inside:avoid; }
+h2 .no, h3 .no{ color:var(--sage); margin-right:2mm; }
+h3{ font:600 10.6pt/1.3 var(--sans); color:var(--ink); margin:5mm 0 1.5mm; break-after:avoid; break-inside:avoid; }
+h2 + p, h3 + p{ break-before:avoid; }
+p{ margin:0 0 2.6mm; text-align:justify; }
+strong{ color:var(--ink); font-weight:600; }
+code{ font:500 .84em var(--mono); color:var(--ink); background:var(--soft); padding:.2mm 1mm; border-radius:3px; }
+ul{ margin:0 0 3mm; padding-left:5mm; } li{ margin-bottom:1mm; } li::marker{ color:var(--sage); }
+
+/* ---------- figures & tables ---------- */
+figure{ margin:4mm 0 5mm; break-inside:avoid; }
+figure svg{ display:block; width:100%; height:auto; }
+figcaption{ text-align:center; font:400 8.6pt var(--sans); color:var(--muted); margin-top:2.5mm; }
+figcaption b{ color:var(--ink); font-weight:600; }
+.tcap{ text-align:center; font:400 8.6pt var(--sans); color:var(--muted); margin:4mm 0 1.5mm; break-after:avoid; }
+.tcap b{ color:var(--ink); font-weight:600; }
+table.t{ width:100%; border-collapse:collapse; font-size:9pt; margin:0 0 5mm; border-top:1.4px solid var(--ink); border-bottom:1.4px solid var(--ink); }
+table.t th{ text-align:left; font:600 8.6pt var(--sans); color:var(--ink); padding:2mm 2.5mm; border-bottom:1px solid var(--ink); background:var(--soft); }
+table.t td{ padding:1.8mm 2.5mm; border-bottom:1px solid #e6e9e8; vertical-align:top; }
+table.t tr:last-child td{ border-bottom:none; }
+table.t tr{ break-inside:avoid; }
+table.t td.k{ color:var(--ink); font-weight:500; white-space:nowrap; }
+td.blank{ color:#a3aaa9; }
+.ok{ color:var(--sage); font-weight:600; }
+.o1{ font:600 8.4pt var(--mono); color:var(--sage); } .on{ font:600 8.4pt var(--mono); color:var(--ink); }
+
+/* code */
+pre.code{ font:400 7.9pt/1.55 var(--mono); color:#2a2f2f; background:var(--soft); border-left:2.5px solid var(--sage); border-radius:0 4px 4px 0; padding:2.8mm 4mm; margin:2mm 0 1.5mm; white-space:pre; overflow:hidden; break-inside:avoid; }
+pre.code .c{ color:#8a9291; font-style:italic; } pre.code .k{ color:var(--sage); font-weight:600; } pre.code .s{ color:#8a5a2b; } pre.code .h{ background:var(--sage-s); display:inline-block; width:100%; }
+.codecap{ font:400 8.2pt var(--sans); color:var(--muted); text-align:center; margin-bottom:4mm; }
+.codecap b{ color:var(--ink); font-weight:600; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+.two pre.code{ margin-top:0; }
+
+/* toc */
+.toc{ width:100%; border-collapse:collapse; font-size:9pt; line-height:1.15; }
+.toc td{ padding:.4mm 0; }
+.toc tr.c td{ font-weight:600; color:var(--ink); padding-top:1.6mm; }
+.toc td.n{ width:21mm; white-space:nowrap; color:var(--sage); font-weight:500; }
+.toc tr.s td.n{ padding-left:4mm; }
+.toc tr.ss td.n{ padding-left:8mm; color:var(--muted); }
+.toc td.p{ text-align:right; width:10mm; color:var(--ink); }
+.toc td.d{ border-bottom:1px dotted #b9bfbe; }
+
+/* svg styles */
+svg text{ font-family:var(--sans); }
+.b{ fill:#fff; stroke:#2f3737; stroke-width:1.1; }
+.bs{ fill:#e8eee5; stroke:#5f7a57; stroke-width:1.1; }
+.bg{ fill:#f4f5f4; stroke:#b9c0bf; stroke-width:1; }
+.bd{ fill:#2f3737; stroke:#2f3737; }
+.ln{ fill:none; stroke:#2f3737; stroke-width:1.1; }
+.lg{ fill:none; stroke:#5f7a57; stroke-width:1.2; }
+.ld{ fill:none; stroke:#9aa2a1; stroke-width:1; stroke-dasharray:3 3; }
+.lb{ fill:none; stroke:#5f7a57; stroke-width:1; stroke-dasharray:4 3; }
+.t1{ font:600 10px "Geist",sans-serif; fill:#1b1b1b; }
+.t1w{ font:600 10px "Geist",sans-serif; fill:#fff; }
+.t2{ font:400 8.8px "Geist",sans-serif; fill:#4a5252; }
+.t2w{ font:400 8.8px "Geist",sans-serif; fill:#d9dedd; }
+.tc{ font:500 8.3px "JetBrains Mono",monospace; fill:#2f3737; }
+.tcg{ font:500 8.3px "JetBrains Mono",monospace; fill:#5f7a57; }
+.tcw{ font:500 8.3px "JetBrains Mono",monospace; fill:#cfe0c9; }
+.tl{ font:500 8px "Geist",sans-serif; fill:#7a8382; }
+.tlg{ font:600 8px "Geist",sans-serif; fill:#5f7a57; }
+.halo text{ paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f3737"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f7a57"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa2a1"/></marker>
+  </defs>
+</svg>
+
+<!-- ======================= PAGE 1 — COVER ======================= -->
+<div class="cover">
+  <h1>Smart Library Management System</h1>
+  <div class="rule"></div>
+  <div class="sb">Submitted By</div>
+  <table class="ids">
+    <tr><th>Student Name</th><th>Student ID</th></tr>
+    <tr><td>Md. Abir Hossain</td><td>261-15-001</td></tr>
+    <tr><td>Umma Amina</td><td>261-15-114</td></tr>
+    <tr><td>Anika Akter Mim</td><td>261-15-099</td></tr>
+    <tr><td>Marzia Mehek Ardi</td><td>261-15-519</td></tr>
+    <tr><td>Touhidul Islam</td><td>261-15-377</td></tr>
+  </table>
+  <div class="kind">MINI LAB PROJECT REPORT</div>
+  <div class="ful">This Report Presented in Partial Fulfillment of the course CSE124:<br><b>Data Structure Lab in the Computer Science and Engineering Department</b></div>
+  <img src="report_assets/diu_logo.jpg" alt="Daffodil International University logo">
+  <div class="uni">DAFFODIL INTERNATIONAL UNIVERSITY</div>
+  <div class="city">Dhaka, Bangladesh</div>
+  <div class="date">December 2026</div>
+</div>
+
+<!-- ======================= PAGE 2 — DECLARATION ======================= -->
+<div class="sheet decl">
+  <h2 class="center">DECLARATION</h2>
+  <p>We hereby declare that this lab project has been done by us under the supervision of Raja Tariqul Hasan Tusher (THT), Assistant Professor, Department of Computer Science and Engineering, Daffodil International University. We also declare that neither this project nor any part of this project has been submitted elsewhere as lab projects.</p>
+
+  <div class="lbl">Submitted To:</div>
+  <div class="sign"><div class="line"></div><b>Raja Tariqul Hasan Tusher (THT)</b><span>Assistant Professor<br>Department of Computer Science and Engineering<br>Daffodil International University</span></div>
+
+  <div class="lbl">Submitted by:</div>
+  <div class="signs">
+    <div class="sign first"><div class="line"></div><b>Md. Abir Hossain</b><span>ID: 261-15-001<br>Dept. of CSE, DIU</span></div>
+    <div class="sign"><div class="line"></div><b>Umma Amina</b><span>ID: 261-15-114<br>Dept. of CSE, DIU</span></div>
+    <div class="sign"><div class="line"></div><b>Anika Akter Mim</b><span>ID: 261-15-099<br>Dept. of CSE, DIU</span></div>
+    <div class="sign"><div class="line"></div><b>Marzia Mehek Ardi</b><span>ID: 261-15-519<br>Dept. of CSE, DIU</span></div>
+    <div class="sign"><div class="line"></div><b>Touhidul Islam</b><span>ID: 261-15-377<br>Dept. of CSE, DIU</span></div>
+  </div>
+</div>
+
+<!-- ======================= PAGE 3 — CO / PO ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">COURSE AND PROGRAM OUTCOME</h1><div class="bar"></div>
+  <p class="chintro">CO1 and CO2 are shown with the details from the official course outline. The CO4 fields are intentionally left blank.</p>
+  <div class="tcap"><b>Table 1.</b> Course outcome statements</div>
+  <table class="t">
+    <tr><th style="width:10%">CO</th><th>Course Outcome Statement</th><th style="width:27%">Source / status</th></tr>
+    <tr><td class="k">CO1</td><td>Design data structure–based solutions for complex real-life problems with consideration for resource efficiency and environmental sustainability.</td><td>Official CSE124 Course Outline, Summer 2026.</td></tr>
+    <tr><td class="k">CO2</td><td>Solve complex real-life engineering problems using abstract data types and apply modern tools with consideration of stakeholder involvement.</td><td>Official CSE124 Course Outline, Summer 2026.</td></tr>
+    <tr><td class="k">CO4</td><td class="blank"></td><td class="blank"></td></tr>
+  </table>
+  <div class="tcap"><b>Table 2.</b> CO–PO, learning domain, knowledge profile and CEP mapping</div>
+  <table class="t">
+    <tr><th>CO</th><th>PO</th><th>Learning Domain</th><th>Knowledge Profile</th><th>CEP / EP</th><th>Status</th></tr>
+    <tr><td class="k">CO1</td><td>PO3</td><td>C3</td><td>K5</td><td>EP1</td><td>Official outline</td></tr>
+    <tr><td class="k">CO2</td><td>PO5</td><td>P2, C3</td><td>K6</td><td>EP2, EP6</td><td>Official outline</td></tr>
+    <tr><td class="k">CO4</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<!-- ======================= PAGE 4 — TOC ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">TABLE OF CONTENTS</h1><div class="bar"></div>
+  <table class="toc">
+    <tr class="c"><td class="n">1</td><td class="d">Chapter 1 – Introduction</td><td class="p" data-k="CHAPTER 1: INTRODUCTION">5</td></tr>
+    <tr class="s"><td class="n">1.1</td><td class="d">Introduction</td><td class="p" data-k="1.1 Introduction">5</td></tr>
+    <tr class="s"><td class="n">1.2</td><td class="d">Motivation</td><td class="p" data-k="1.2 Motivation">5</td></tr>
+    <tr class="s"><td class="n">1.3</td><td class="d">Objectives</td><td class="p" data-k="1.3 Objectives">5</td></tr>
+    <tr class="s"><td class="n">1.4</td><td class="d">Feasibility Study</td><td class="p" data-k="1.4 Feasibility Study">6</td></tr>
+    <tr class="s"><td class="n">1.5</td><td class="d">Gap Analysis</td><td class="p" data-k="1.5 Gap Analysis">6</td></tr>
+    <tr class="s"><td class="n">1.6</td><td class="d">Project Outcome</td><td class="p" data-k="1.6 Project Outcome">6</td></tr>
+    <tr class="c"><td class="n">2</td><td class="d">Chapter 2 – Proposed Methodology / Architecture</td><td class="p" data-k="CHAPTER 2: PROPOSED">7</td></tr>
+    <tr class="s"><td class="n">2.1</td><td class="d">Requirement Analysis and Design Specification</td><td class="p" data-k="2.1 Requirement Analysis">7</td></tr>
+    <tr class="ss"><td class="n">2.1.1</td><td class="d">System Overview</td><td class="p" data-k="2.1.1 System Overview">7</td></tr>
+    <tr class="ss"><td class="n">2.1.2</td><td class="d">Proposed Methodology / System Design</td><td class="p" data-k="2.1.2 Proposed Methodology">7</td></tr>
+    <tr class="ss"><td class="n">2.1.3</td><td class="d">User Interface Design</td><td class="p" data-k="2.1.3 User Interface Design">9</td></tr>
+    <tr class="s"><td class="n">2.2</td><td class="d">Overall Project Plan</td><td class="p" data-k="2.2 Overall Project Plan">9</td></tr>
+    <tr class="c"><td class="n">3</td><td class="d">Chapter 3 – Implementation and Results</td><td class="p" data-k="CHAPTER 3: IMPLEMENTATION">11</td></tr>
+    <tr class="s"><td class="n">3.1</td><td class="d">Implementation</td><td class="p" data-k="3.1 Implementation">11</td></tr>
+    <tr class="ss"><td class="n">3.1.1</td><td class="d">Login and Role-Based Menus</td><td class="p" data-k="3.1.1 Login">11</td></tr>
+    <tr class="ss"><td class="n">3.1.2</td><td class="d">Book Catalogue and Search</td><td class="p" data-k="3.1.2 Book Catalogue">11</td></tr>
+    <tr class="ss"><td class="n">3.1.3</td><td class="d">User Management</td><td class="p" data-k="3.1.3 User Management">11</td></tr>
+    <tr class="ss"><td class="n">3.1.4</td><td class="d">Borrow Request Queue</td><td class="p" data-k="3.1.4 Borrow Request Queue">11</td></tr>
+    <tr class="ss"><td class="n">3.1.5</td><td class="d">Approval and Loan Management</td><td class="p" data-k="3.1.5 Approval">12</td></tr>
+    <tr class="ss"><td class="n">3.1.6</td><td class="d">Return Operation</td><td class="p" data-k="3.1.6 Return Operation">12</td></tr>
+    <tr class="ss"><td class="n">3.1.7</td><td class="d">Reports and Activity Log</td><td class="p" data-k="3.1.7 Reports">13</td></tr>
+    <tr class="ss"><td class="n">3.1.8</td><td class="d">File Handling</td><td class="p" data-k="3.1.8 File Handling">13</td></tr>
+    <tr class="s"><td class="n">3.2</td><td class="d">Data Structures Used</td><td class="p" data-k="3.2 Data Structures Used">13</td></tr>
+    <tr class="ss"><td class="n">3.2.1</td><td class="d">Singly Linked List</td><td class="p" data-k="3.2.1 Singly Linked List">14</td></tr>
+    <tr class="ss"><td class="n">3.2.2</td><td class="d">Queue (Linked Queue)</td><td class="p" data-k="3.2.2 Queue">14</td></tr>
+    <tr class="ss"><td class="n">3.2.3</td><td class="d">Stack (Linked Stack)</td><td class="p" data-k="3.2.3 Stack">14</td></tr>
+    <tr class="ss"><td class="n">3.2.4</td><td class="d">Doubly Linked List and Tree – Course Concepts</td><td class="p" data-k="3.2.4 Doubly">15</td></tr>
+    <tr class="s"><td class="n">3.3</td><td class="d">Performance Analysis</td><td class="p" data-k="3.3 Performance Analysis">15</td></tr>
+    <tr class="s"><td class="n">3.4</td><td class="d">Results and Discussion</td><td class="p" data-k="3.4 Results and Discussion">16</td></tr>
+    <tr class="c"><td class="n">4</td><td class="d">Chapter 4 – Engineering Standards and Mapping</td><td class="p" data-k="CHAPTER 4: ENGINEERING">17</td></tr>
+    <tr class="s"><td class="n">4.1</td><td class="d">Impact on Society, Environment and Sustainability</td><td class="p" data-k="4.1 Impact on Society">17</td></tr>
+    <tr class="ss"><td class="n">4.1.1</td><td class="d">Impact on Life and Society</td><td class="p" data-k="4.1.1 Impact on Life">17</td></tr>
+    <tr class="ss"><td class="n">4.1.2</td><td class="d">Environmental and Sustainability Considerations</td><td class="p" data-k="4.1.2 Environmental">17</td></tr>
+    <tr class="ss"><td class="n">4.1.3</td><td class="d">Ethical and Privacy Considerations</td><td class="p" data-k="4.1.3 Ethical">17</td></tr>
+    <tr class="s"><td class="n">4.2</td><td class="d">Project Management and Teamwork</td><td class="p" data-k="4.2 Project Management">17</td></tr>
+    <tr class="s"><td class="n">4.3</td><td class="d">Complex Engineering Problem (EP1, EP2 and EP6)</td><td class="p" data-k="4.3 Complex Engineering">17</td></tr>
+    <tr class="ss"><td class="n">4.3.1</td><td class="d">EP1 – Depth of Knowledge Required</td><td class="p" data-k="4.3.1 EP1">18</td></tr>
+    <tr class="ss"><td class="n">4.3.2</td><td class="d">EP2 – Range of Conflicting Requirements</td><td class="p" data-k="4.3.2 EP2">18</td></tr>
+    <tr class="ss"><td class="n">4.3.3</td><td class="d">EP6 – Extent of Stakeholder Involvement and Conflicting Requirements</td><td class="p" data-k="4.3.3 EP6">18</td></tr>
+    <tr class="s"><td class="n">4.4</td><td class="d">Course Outcome Achievement</td><td class="p" data-k="4.4 Course Outcome">18</td></tr>
+    <tr class="c"><td class="n">5</td><td class="d">Chapter 5 – Conclusion</td><td class="p" data-k="CHAPTER 5: CONCLUSION">19</td></tr>
+    <tr class="s"><td class="n">5.1</td><td class="d">Summary</td><td class="p" data-k="5.1 Summary">19</td></tr>
+    <tr class="s"><td class="n">5.2</td><td class="d">Limitations</td><td class="p" data-k="5.2 Limitations">19</td></tr>
+    <tr class="s"><td class="n">5.3</td><td class="d">Future Work</td><td class="p" data-k="5.3 Future Work">19</td></tr>
+    <tr class="c"><td class="n"></td><td class="d">References</td><td class="p" data-k="REFERENCES">19</td></tr>
+  </table>
+</div>
+
+<!-- ======================= CHAPTER 1 ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">CHAPTER 1: INTRODUCTION</h1><div class="bar"></div>
+  <p class="chintro">This chapter introduces SLMS, its motivation and objectives, and discusses feasibility, existing gaps and the expected outcome.</p>
+
+  <h2><span class="no">1.1</span>Introduction</h2>
+  <p>The Smart Library Management System (SLMS) is a console application written in C for managing basic library activities. It serves three roles — <strong>Student</strong>, <strong>Staff</strong> and <strong>Librarian</strong> — each with its own menu (Figure 1.1). Internally it uses singly linked lists, a linked queue, a linked stack and text-file storage.</p>
+  <figure>
+    <svg viewBox="0 0 680 196" role="img" aria-label="Roles and their capabilities">
+      <rect x="250" y="4" width="180" height="34" rx="6" class="bd"/><text x="340" y="25" class="t1w" text-anchor="middle">SLMS  (console, C)</text>
+      <path d="M340 38 V52 H113 V62 M340 52 V62 M340 52 H567 V62" class="ln"/>
+      <rect x="10" y="64" width="206" height="128" rx="6" class="b"/>
+      <rect x="10" y="64" width="206" height="24" rx="6" class="bs"/><text x="113" y="80" class="t1" text-anchor="middle">Student</text>
+      <g class="t2"><text x="22" y="104">• Show / search books</text><text x="22" y="120">• Request a book</text><text x="22" y="136">• View my requests &amp; loans</text><text x="22" y="152">• Return a book</text><text x="22" y="168">• View my report</text></g>
+      <rect x="237" y="64" width="206" height="128" rx="6" class="b"/>
+      <rect x="237" y="64" width="206" height="24" rx="6" class="bs"/><text x="340" y="80" class="t1" text-anchor="middle">Staff</text>
+      <g class="t2"><text x="249" y="104">• Show / search books</text><text x="249" y="120">• View the request queue</text><text x="249" y="136">• Approve / reject requests</text><text x="249" y="152">• View all loans</text><text x="249" y="168">• Reports menu</text></g>
+      <rect x="464" y="64" width="206" height="128" rx="6" class="b"/>
+      <rect x="464" y="64" width="206" height="24" rx="6" class="bs"/><text x="567" y="80" class="t1" text-anchor="middle">Librarian</text>
+      <g class="t2"><text x="476" y="104">• Everything Staff can do</text><text x="476" y="120">• Register / delete users</text><text x="476" y="136">• Show users</text><text x="476" y="152">• Add / delete books</text></g>
+    </svg>
+    <figcaption><b>Figure 1.1:</b> The three user roles and what each can do</figcaption>
+  </figure>
+
+  <h2><span class="no">1.2</span>Motivation</h2>
+  <p>A paper register makes it hard to locate books, track pending requests, monitor borrowed copies and prepare reports. SLMS shows how data structures can organise these tasks in a small library, and gave the team practical experience with pointers, dynamic memory, abstract data types, file handling, testing and teamwork.</p>
+
+  <h2><span class="no">1.3</span>Objectives</h2>
+  <ul>
+    <li>Develop a menu-driven library application in C with separate Student, Staff and Librarian menus.</li>
+    <li>Let users browse and search the book catalogue.</li>
+    <li>Manage borrowing requests with a first-in, first-out queue.</li>
+    <li>Maintain book, user and loan records with linked lists.</li>
+    <li>Record borrow / return activity and generate library and user reports.</li>
+    <li>Save and load all data using text files.</li>
+    <li>Apply data-structure concepts with attention to correctness, resource use and user needs.</li>
+  </ul>
+
+  <h2><span class="no">1.4</span>Feasibility Study</h2>
+  <div class="tcap"><b>Table 3.</b> Feasibility summary</div>
+  <table class="t">
+    <tr><th style="width:20%">Aspect</th><th>Assessment</th></tr>
+    <tr><td class="k">Technical</td><td>Standard C, built with <code>gcc *.c -o library</code> from <code>src/</code>; only course-level constructs, no external libraries.</td></tr>
+    <tr><td class="k">Operational</td><td>Numbered role menus; every action prints a success or failure message.</td></tr>
+    <tr><td class="k">Economic</td><td>Runs on a normal student computer with a free compiler; no database server or special hardware.</td></tr>
+    <tr><td class="k">Schedule</td><td>One source file per feature, so members could build and test in parallel before integration.</td></tr>
+  </table>
+
+  <h2><span class="no">1.5</span>Gap Analysis</h2>
+  <div class="tcap"><b>Table 4.</b> Manual process compared with SLMS</div>
+  <table class="t">
+    <tr><th style="width:44%">Manual register</th><th>SLMS</th></tr>
+    <tr><td>Search pages to find a book</td><td>Catalogue search by any part of title or author</td></tr>
+    <tr><td>Requests tracked informally</td><td>FIFO request queue — oldest request served first</td></tr>
+    <tr><td>Borrowed copies counted by hand</td><td>Loan list and a live <em>available</em> count per title</td></tr>
+    <tr><td>Reports compiled manually</td><td>Summary, most-borrowed, user and activity reports</td></tr>
+    <tr><td>Records exist only on paper</td><td>Saved automatically to five text files</td></tr>
+  </table>
+  <p>SLMS is a small console prototype, not a complete enterprise library platform.</p>
+
+  <h2><span class="no">1.6</span>Project Outcome</h2>
+  <p>The project delivers the end-to-end workflow shown in Figure 1.2, demonstrated in the project showcase with sample users and books. Data persists between runs in <code>books.txt</code>, <code>users.txt</code>, <code>requests.txt</code>, <code>loans.txt</code> and <code>reports.txt</code>.</p>
+  <figure>
+    <svg viewBox="0 0 680 64" role="img" aria-label="End-to-end workflow">
+      <g>
+        <rect x="0" y="12" width="74" height="40" rx="6" class="b"/><text x="37" y="36" class="t1" text-anchor="middle">Login</text>
+        <rect x="87" y="12" width="74" height="40" rx="6" class="b"/><text x="124" y="30" class="t1" text-anchor="middle">Users &amp;</text><text x="124" y="43" class="t1" text-anchor="middle">books</text>
+        <rect x="174" y="12" width="74" height="40" rx="6" class="b"/><text x="211" y="36" class="t1" text-anchor="middle">Browse</text>
+        <rect x="261" y="12" width="74" height="40" rx="6" class="bs"/><text x="298" y="36" class="t1" text-anchor="middle">Request</text>
+        <rect x="348" y="12" width="74" height="40" rx="6" class="bs"/><text x="385" y="30" class="t1" text-anchor="middle">Approve /</text><text x="385" y="43" class="t1" text-anchor="middle">reject</text>
+        <rect x="435" y="12" width="74" height="40" rx="6" class="bs"/><text x="472" y="36" class="t1" text-anchor="middle">Borrow</text>
+        <rect x="522" y="12" width="74" height="40" rx="6" class="bs"/><text x="559" y="36" class="t1" text-anchor="middle">Return</text>
+        <rect x="609" y="12" width="71" height="40" rx="6" class="bd"/><text x="644" y="36" class="t1w" text-anchor="middle">Reports</text>
+      </g>
+      <g class="ln"><path d="M74 32 H85" marker-end="url(#a)"/><path d="M161 32 H172" marker-end="url(#a)"/><path d="M248 32 H259" marker-end="url(#a)"/><path d="M335 32 H346" marker-end="url(#a)"/><path d="M422 32 H433" marker-end="url(#a)"/><path d="M509 32 H520" marker-end="url(#a)"/><path d="M596 32 H607" marker-end="url(#a)"/></g>
+    </svg>
+    <figcaption><b>Figure 1.2:</b> End-to-end library workflow delivered by the project</figcaption>
+  </figure>
+</div>
+
+<!-- ======================= CHAPTER 2 ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">CHAPTER 2: PROPOSED METHODOLOGY / ARCHITECTURE</h1><div class="bar"></div>
+  <p class="chintro">This chapter covers the requirements, program flow, module architecture, borrowing process, menu design and project plan.</p>
+
+  <h2><span class="no">2.1</span>Requirement Analysis and Design Specification</h2>
+  <h3><span class="no">2.1.1</span>System Overview</h3>
+  <p>The program loads saved data, shows a Login / Exit screen, and routes each user to the menu for their role. Every menu action calls a module function, then all data is saved (Figure 2.1).</p>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Program flow">
+      <rect x="0" y="14" width="78" height="36" rx="18" class="bd"/><text x="39" y="36" class="t1w" text-anchor="middle">Start</text>
+      <rect x="98" y="14" width="96" height="36" rx="6" class="b"/><text x="146" y="30" class="tc" text-anchor="middle">loadAll()</text><text x="146" y="43" class="t2" text-anchor="middle">read 5 files</text>
+      <polygon points="214,32 262,8 310,32 262,56" class="bg"/><text x="262" y="30" class="t2" text-anchor="middle">first</text><text x="262" y="41" class="t2" text-anchor="middle">run?</text>
+      <rect x="214" y="92" width="96" height="40" rx="6" class="b"/><text x="262" y="108" class="tc" text-anchor="middle">createDefault</text><text x="262" y="121" class="tc" text-anchor="middle">Data()</text>
+      <text x="268" y="76" class="tlg">yes</text>
+      <rect x="330" y="14" width="96" height="36" rx="6" class="b"/><text x="378" y="30" class="t1" text-anchor="middle">Welcome</text><text x="378" y="43" class="t2" text-anchor="middle">1 Login · 0 Exit</text>
+      <rect x="446" y="14" width="96" height="36" rx="6" class="b"/><text x="494" y="30" class="tc" text-anchor="middle">login()</text><text x="494" y="43" class="t2" text-anchor="middle">check role</text>
+      <rect x="562" y="8" width="118" height="48" rx="6" class="bs"/><text x="621" y="27" class="t1" text-anchor="middle">Role menu</text><text x="621" y="41" class="t2" text-anchor="middle">Student / Staff /</text><text x="621" y="51" class="t2" text-anchor="middle">Librarian</text>
+      <rect x="562" y="92" width="118" height="40" rx="6" class="b"/><text x="621" y="108" class="t2" text-anchor="middle">module function,</text><text x="621" y="121" class="tc" text-anchor="middle">then saveAll()</text>
+      <rect x="330" y="92" width="96" height="40" rx="18" class="bd"/><text x="378" y="109" class="t1w" text-anchor="middle">Exit</text><text x="378" y="122" class="tcw" text-anchor="middle">saveAll()</text>
+      <g class="ln">
+        <path d="M78 32 H96" marker-end="url(#a)"/><path d="M194 32 H212" marker-end="url(#a)"/>
+        <path d="M310 32 H328" marker-end="url(#a)"/><path d="M262 56 V90" marker-end="url(#a)"/>
+        <path d="M310 112 H318 V60 H340 V52" marker-end="url(#a)"/>
+        <path d="M426 32 H444" marker-end="url(#a)"/><path d="M542 32 H560" marker-end="url(#a)"/>
+        <path d="M640 56 V90" marker-end="url(#a)"/><path d="M602 92 V58" marker-end="url(#a)"/>
+        <path d="M378 50 V90" marker-end="url(#a)"/>
+      </g>
+      <text x="316" y="27" class="tlg">no</text><text x="384" y="76" class="tlg">0</text>
+      <text x="646" y="77" class="tl">choose</text><text x="597" y="77" class="tl" text-anchor="end">loop</text>
+      <path d="M494 50 V68 H404 V54" class="ld" marker-end="url(#m)"/><text x="452" y="82" class="tl">wrong password / logout</text>
+    </svg>
+    <figcaption><b>Figure 2.1:</b> Program flow from start-up to exit (<code>main.c</code>, <code>user.c</code>, <code>menu.c</code>)</figcaption>
+  </figure>
+
+  <div class="tcap"><b>Table 5.</b> Functional and non-functional requirements</div>
+  <table class="t">
+    <tr><th style="width:50%">Functional</th><th>Non-functional</th></tr>
+    <tr><td>Log in with username and password; open the role’s menu</td><td><strong>Correctness</strong> — availability and loan status stay consistent</td></tr>
+    <tr><td>Show all books; search by title or author</td><td><strong>Usability</strong> — clear menu labels and messages</td></tr>
+    <tr><td>Students request books and view their requests</td><td><strong>Reliability</strong> — invalid login or menu input does not crash</td></tr>
+    <tr><td>Staff / librarian approve or reject queued requests</td><td><strong>Maintainability</strong> — one module per concern, one shared header</td></tr>
+    <tr><td>Maintain loans; students return their own books</td><td><strong>Persistence</strong> — records saved to and loaded from text files</td></tr>
+    <tr><td>Librarian manages users and books; reports for staff</td><td></td></tr>
+  </table>
+
+  <h3><span class="no">2.1.2</span>Proposed Methodology / System Design</h3>
+  <p>SLMS uses a modular, menu-driven design. <code>main.c</code> and <code>menu.c</code> form the interface layer; five feature modules each own one linked structure; <code>file.c</code> persists them all; <code>library.h</code> shares the types (Figure 2.2).</p>
+  <figure>
+    <svg viewBox="0 0 680 340" role="img" aria-label="Module architecture">
+      <text x="0" y="10" class="tl">INTERFACE</text>
+      <rect x="0" y="16" width="250" height="44" rx="6" class="bd"/><text x="14" y="35" class="t1w">main.c</text><text x="14" y="50" class="t2w">start · load data · Login / Exit loop</text>
+      <rect x="270" y="16" width="410" height="44" rx="6" class="bd"/><text x="284" y="35" class="t1w">menu.c</text><text x="284" y="50" class="t2w">student · staff · librarian · reports menus</text>
+      <path d="M250 38 H268" class="ln" marker-end="url(#a)"/>
+      <path d="M475 60 V78 H73 V104" class="ln" marker-end="url(#a)"/>
+      <path d="M205 78 V104 M337 78 V104 M469 78 V104" class="ln"/>
+      <path d="M475 78 H604 V104" class="ln" marker-end="url(#a)"/>
+      <text x="0" y="98" class="tl">MODULES</text>
+      <rect x="0" y="100" width="680" height="134" rx="8" class="lb"/>
+      <text x="672" y="226" class="tlg" text-anchor="end">library.h — shared structs, globals, prototypes</text>
+      <g>
+        <rect x="12" y="108" width="122" height="46" rx="6" class="b"/><text x="24" y="127" class="t1">book.c</text><text x="24" y="142" class="t2">catalogue, search</text>
+        <rect x="144" y="108" width="122" height="46" rx="6" class="b"/><text x="156" y="127" class="t1">user.c</text><text x="156" y="142" class="t2">accounts, login</text>
+        <rect x="276" y="108" width="122" height="46" rx="6" class="b"/><text x="288" y="127" class="t1">request.c</text><text x="288" y="142" class="t2">queue, approve</text>
+        <rect x="408" y="108" width="122" height="46" rx="6" class="b"/><text x="420" y="127" class="t1">loan.c</text><text x="420" y="142" class="t2">loans, return</text>
+        <rect x="540" y="108" width="128" height="46" rx="6" class="b"/><text x="552" y="127" class="t1">report.c</text><text x="552" y="142" class="t2">log, summaries</text>
+        <rect x="12" y="170" width="122" height="40" rx="6" class="bs"/><text x="24" y="186" class="t2">linked list</text><text x="24" y="200" class="tcg">bookHead</text>
+        <rect x="144" y="170" width="122" height="40" rx="6" class="bs"/><text x="156" y="186" class="t2">linked list</text><text x="156" y="200" class="tcg">userHead</text>
+        <rect x="276" y="170" width="122" height="40" rx="6" class="bs"/><text x="288" y="186" class="t2">queue (FIFO)</text><text x="288" y="200" class="tcg">front / rear</text>
+        <rect x="408" y="170" width="122" height="40" rx="6" class="bs"/><text x="420" y="186" class="t2">linked list</text><text x="420" y="200" class="tcg">loanHead</text>
+        <rect x="540" y="170" width="128" height="40" rx="6" class="bs"/><text x="552" y="186" class="t2">stack (LIFO)</text><text x="552" y="200" class="tcg">reportTop</text>
+      </g>
+      <g class="lg"><path d="M73 154 V168" marker-end="url(#g)"/><path d="M205 154 V168" marker-end="url(#g)"/><path d="M337 154 V168" marker-end="url(#g)"/><path d="M469 154 V168" marker-end="url(#g)"/><path d="M604 154 V168" marker-end="url(#g)"/></g>
+      <text x="0" y="252" class="tl">STORAGE</text>
+      <g class="ld"><path d="M73 210 V256 M205 210 V256 M337 210 V256 M469 210 V256 M604 210 V256"/></g>
+      <rect x="0" y="258" width="680" height="36" rx="6" class="bd"/><text x="14" y="280" class="t1w">file.c</text><text x="62" y="280" class="t2w">saveAll() writes every structure · loadAll() rebuilds them at start-up</text>
+      <g>
+        <rect x="0" y="306" width="124" height="26" rx="13" class="bg"/><text x="62" y="323" class="tc" text-anchor="middle">books.txt</text>
+        <rect x="139" y="306" width="124" height="26" rx="13" class="bg"/><text x="201" y="323" class="tc" text-anchor="middle">users.txt</text>
+        <rect x="278" y="306" width="124" height="26" rx="13" class="bg"/><text x="340" y="323" class="tc" text-anchor="middle">requests.txt</text>
+        <rect x="417" y="306" width="124" height="26" rx="13" class="bg"/><text x="479" y="323" class="tc" text-anchor="middle">loans.txt</text>
+        <rect x="556" y="306" width="124" height="26" rx="13" class="bg"/><text x="618" y="323" class="tc" text-anchor="middle">reports.txt</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.2:</b> Layered module architecture of SLMS</figcaption>
+  </figure>
+
+  <div class="tcap"><b>Table 6.</b> Source modules and their responsibilities</div>
+  <table class="t">
+    <tr><th style="width:16%">Module / file</th><th>Main responsibility</th></tr>
+    <tr><td class="k"><code>main.c</code></td><td>Start-up, Login / Exit menu, first-run setup, save on exit</td></tr>
+    <tr><td class="k"><code>menu.c</code></td><td>Student, Staff, Librarian and Reports menus</td></tr>
+    <tr><td class="k"><code>book.c</code></td><td>Book list: find, add, delete, display, search</td></tr>
+    <tr><td class="k"><code>user.c</code></td><td>User list: register, delete rules, list, login</td></tr>
+    <tr><td class="k"><code>request.c</code></td><td>Request queue (enqueue / dequeue), request, approve / reject</td></tr>
+    <tr><td class="k"><code>loan.c</code></td><td>Loan list, active-loan check, display, return</td></tr>
+    <tr><td class="k"><code>report.c</code></td><td>Activity stack, log, summary, most-borrowed, user report</td></tr>
+    <tr><td class="k"><code>file.c</code></td><td>Save / load the five data files; default data on first run</td></tr>
+    <tr><td class="k"><code>library.h</code></td><td>Constants, the five structs, global pointers, prototypes</td></tr>
+  </table>
+
+  <p>The borrowing process is the core of the design. Figure 2.3 traces one book from request to return, including every check made by the code.</p>
+  <figure>
+    <svg viewBox="0 0 680 392" role="img" aria-label="Borrowing process flowchart">
+      <text x="616" y="9" class="tl" text-anchor="middle">0 = stop, back to menu</text>
+      <rect x="0" y="20" width="132" height="44" rx="6" class="bd"/><text x="12" y="38" class="t1w">Student</text><text x="12" y="53" class="t2w">requests a book ID</text>
+      <polygon points="160,42 205,17 250,42 205,67" class="bg"/><text x="205" y="46" class="t2" text-anchor="middle">exists?</text>
+      <text x="205" y="88" class="tl" text-anchor="middle">no → “Book not found.”</text><path d="M205 67 V77" class="ld"/>
+      <rect x="272" y="20" width="122" height="44" rx="6" class="bs"/><text x="284" y="38" class="tc">enqueue()</text><text x="284" y="53" class="t2">added at the rear</text>
+      <rect x="420" y="20" width="126" height="44" rx="6" class="b"/><text x="432" y="38" class="t1">Staff / Librarian</text><text x="432" y="53" class="t2">reviews the front</text>
+      <polygon points="572,42 616,17 660,42 616,67" class="bg"/><text x="616" y="46" class="t2" text-anchor="middle">decision</text>
+      <g class="ln"><path d="M132 42 H158" marker-end="url(#a)"/><path d="M250 42 H270" marker-end="url(#a)"/><path d="M394 42 H418" marker-end="url(#a)"/><path d="M546 42 H570" marker-end="url(#a)"/>
+        <path d="M616 67 V98"/><path d="M616 98 V136" marker-end="url(#a)"/><path d="M616 98 H430 V132" marker-end="url(#a)"/></g>
+      <text x="255" y="35" class="tlg">yes</text><text x="622" y="120" class="tlg">2 reject</text><text x="520" y="93" class="tlg">1 approve</text>
+      <rect x="566" y="138" width="114" height="44" rx="6" class="b"/><text x="578" y="156" class="t1">Rejected</text><text x="578" y="171" class="tc">dequeue(), free()</text>
+      <polygon points="380,159 430,134 480,159 430,184" class="bg"/><text x="430" y="156" class="t2" text-anchor="middle">copy</text><text x="430" y="167" class="t2" text-anchor="middle">available?</text>
+      <rect x="170" y="138" width="176" height="44" rx="6" class="b"/><text x="182" y="156" class="t1">“No copy available.”</text><text x="182" y="171" class="t2">request stays at the front</text>
+      <g class="ln"><path d="M380 159 H348" marker-end="url(#a)"/><path d="M430 184 V222" marker-end="url(#a)"/></g>
+      <text x="356" y="153" class="tlg">no</text><text x="436" y="206" class="tlg">yes</text>
+      <rect x="330" y="224" width="200" height="66" rx="6" class="bd"/>
+      <text x="342" y="242" class="t1w">Approved</text><text x="342" y="258" class="tcw">dequeue() · available--</text><text x="342" y="271" class="tcw">addLoan(BORROWED)</text><text x="342" y="284" class="tcw">pushReport("BORROW")</text>
+      <rect x="566" y="224" width="114" height="66" rx="6" class="bs"/><text x="578" y="243" class="tc">reportTop</text><text x="578" y="259" class="t2">activity stack</text><text x="578" y="274" class="t2">newest on top</text>
+      <path d="M530 257 H564" class="lg" marker-end="url(#g)"/>
+      <path d="M430 290 V308 H66 V320" class="ld" marker-end="url(#m)"/><text x="160" y="303" class="tl">later, the student holds the loan</text>
+      <rect x="0" y="322" width="132" height="52" rx="6" class="bd"/><text x="12" y="343" class="t1w">Student</text><text x="12" y="358" class="t2w">returns by loan ID</text>
+      <polygon points="160,348 215,320 270,348 215,376" class="bg"/><text x="215" y="345" class="t2" text-anchor="middle">own loan and</text><text x="215" y="356" class="t2" text-anchor="middle">borrowed?</text>
+      <g class="ln"><path d="M132 348 H158" marker-end="url(#a)"/><path d="M270 348 H328" marker-end="url(#a)"/></g>
+      <text x="282" y="341" class="tlg">yes</text><text x="215" y="390" class="tl" text-anchor="middle">no → “No such loan” / “Already returned.”</text>
+      <rect x="330" y="316" width="200" height="64" rx="6" class="bd"/>
+      <text x="342" y="334" class="t1w">Returned</text><text x="342" y="350" class="tcw">status = RETURNED</text><text x="342" y="363" class="tcw">available++</text><text x="342" y="376" class="tcw">pushReport("RETURN")</text>
+      <path d="M530 348 H623 V292" class="lg" marker-end="url(#g)"/>
+    </svg>
+    <figcaption><b>Figure 2.3:</b> Borrowing process — request, approval and return (<code>request.c</code>, <code>loan.c</code>, <code>report.c</code>)</figcaption>
+  </figure>
+
+  <h3><span class="no">2.1.3</span>User Interface Design</h3>
+  <p>The interface is text-based. After login, each role sees a numbered menu; the Librarian menu extends the Staff menu, and Staff and Librarian share a Reports sub-menu (Figure 2.4).</p>
+  <figure>
+    <svg viewBox="0 0 680 236" role="img" aria-label="Menu hierarchy by role">
+      <rect x="270" y="0" width="140" height="30" rx="6" class="bd"/><text x="340" y="19" class="t1w" text-anchor="middle">Welcome: 1 Login · 0 Exit</text>
+      <path d="M340 30 V42 H100 V52 M340 42 V52 M340 42 H566 V52" class="ln"/>
+      <g>
+        <rect x="10" y="54" width="180" height="176" rx="6" class="b"/><rect x="10" y="54" width="180" height="24" rx="6" class="bs"/><text x="100" y="70" class="t1" text-anchor="middle">Student menu</text>
+        <g class="t2"><text x="22" y="96">1  Show all books</text><text x="22" y="112">2  Search book</text><text x="22" y="128">3  Request a book</text><text x="22" y="144">4  My requests</text><text x="22" y="160">5  My loans</text><text x="22" y="176">6  Return a book</text><text x="22" y="192">7  My report</text><text x="22" y="208">0  Logout</text></g>
+      </g>
+      <g>
+        <rect x="250" y="54" width="180" height="140" rx="6" class="b"/><rect x="250" y="54" width="180" height="24" rx="6" class="bs"/><text x="340" y="70" class="t1" text-anchor="middle">Staff menu</text>
+        <g class="t2"><text x="262" y="96">1  Show all books</text><text x="262" y="112">2  Search book</text><text x="262" y="128">3  View requests</text><text x="262" y="144">4  Approve / reject</text><text x="262" y="160">5  View loans</text><text x="262" y="176" style="font-weight:600;fill:#5f7a57">6  Reports  →</text><text x="262" y="190">0  Logout</text></g>
+      </g>
+      <g>
+        <rect x="490" y="54" width="180" height="156" rx="6" class="b"/><rect x="490" y="54" width="180" height="24" rx="6" class="bs"/><text x="580" y="70" class="t1" text-anchor="middle">Librarian menu</text>
+        <g class="t2"><text x="502" y="96">1–6  Same as Staff</text><text x="502" y="112">7  Register user</text><text x="502" y="128">8  Delete user</text><text x="502" y="144">9  Show users</text><text x="502" y="160">10  Add book</text><text x="502" y="176">11  Delete book</text><text x="502" y="192">0  Logout</text></g>
+      </g>
+      <rect x="236" y="204" width="208" height="30" rx="6" class="bg"/>
+      <text x="340" y="217" class="t1" text-anchor="middle">Reports sub-menu</text><text x="340" y="229" class="t2" text-anchor="middle">summary · most borrowed · user report · activity log</text>
+      <path d="M340 194 V202" class="lg" marker-end="url(#g)"/>
+    </svg>
+    <figcaption><b>Figure 2.4:</b> Menu hierarchy by role (<code>menu.c</code>)</figcaption>
+  </figure>
+
+  <h2><span class="no">2.2</span>Overall Project Plan</h2>
+  <p>The work moved through six phases; each produced the output shown beneath it (Figure 2.5).</p>
+  <figure>
+    <svg viewBox="0 0 680 112" role="img" aria-label="Project phases">
+      <g>
+        <path d="M0 0 H104 L118 24 L104 48 H0 Z" class="bs"/><text x="52" y="28" class="t1" text-anchor="middle">Planning</text>
+        <path d="M113 0 H217 L231 24 L217 48 H113 L127 24 Z" class="bs"/><text x="172" y="28" class="t1" text-anchor="middle">Design</text>
+        <path d="M226 0 H330 L344 24 L330 48 H226 L240 24 Z" class="bs"/><text x="285" y="28" class="t1" text-anchor="middle">Development</text>
+        <path d="M339 0 H443 L457 24 L443 48 H339 L353 24 Z" class="bs"/><text x="398" y="28" class="t1" text-anchor="middle">Integration</text>
+        <path d="M452 0 H556 L570 24 L556 48 H452 L466 24 Z" class="bs"/><text x="511" y="28" class="t1" text-anchor="middle">Testing</text>
+        <path d="M565 0 H680 V48 H565 L579 24 Z" class="bd"/><text x="626" y="28" class="t1w" text-anchor="middle">Documentation</text>
+      </g>
+      <g class="t2" text-anchor="middle">
+        <text x="56" y="66">scope, users,</text><text x="56" y="78">requirements</text>
+        <text x="172" y="66">menus, modules,</text><text x="172" y="78">structs, files</text>
+        <text x="285" y="66">auth, books, users,</text><text x="285" y="78">requests, loans, reports</text>
+        <text x="398" y="66">modules joined via</text><text x="398" y="78">menu.c + library.h</text>
+        <text x="511" y="66">login, request, approve,</text><text x="511" y="78">return, invalid input</text>
+        <text x="624" y="66">report, showcase,</text><text x="624" y="78">presentation</text>
+      </g>
+      <g class="tlg" text-anchor="middle"><text x="56" y="98">→ project scope</text><text x="172" y="98">→ architecture</text><text x="285" y="98">→ working app</text><text x="398" y="98">→ integrated app</text><text x="511" y="98">→ test results</text><text x="624" y="98">→ final documents</text></g>
+    </svg>
+    <figcaption><b>Figure 2.5:</b> Overall project plan — phases, activities and outputs</figcaption>
+  </figure>
+</div>
+
+<!-- ======================= CHAPTER 3 ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">CHAPTER 3: IMPLEMENTATION AND RESULTS</h1><div class="bar"></div>
+  <p class="chintro">This chapter describes each implemented feature with the code behind it, illustrates the data structures, analyses operation costs and reports the demonstrated results.</p>
+
+  <h2><span class="no">3.1</span>Implementation</h2>
+  <h3><span class="no">3.1.1</span>Login and Role-Based Menus</h3>
+  <p>On first run the program creates a default librarian (<code>admin</code> / <code>admin123</code>) and three sample books. <code>login()</code> checks the credentials and opens the menu for the user’s role; a wrong username or password shows one generic message and returns to the welcome screen.</p>
+<pre class="code"><span class="h">User *u = findUser(username);                          <span class="c">// O(n) search of the user list</span></span>
+<span class="k">if</span> (u == NULL || strcmp(u-&gt;password, password) != 0) {
+    printf(<span class="s">"Wrong username or password.\n"</span>);  <span class="k">return</span>;
+}
+<span class="k">if</span> (u-&gt;role == ROLE_STUDENT) studentMenu();
+<span class="k">else if</span> (u-&gt;role == ROLE_STAFF) staffMenu();
+<span class="k">else</span> librarianMenu();</pre>
+  <div class="codecap"><b>Listing 3.1:</b> Authentication and role routing (<code>user.c</code>)</div>
+
+  <h3><span class="no">3.1.2</span>Book Catalogue and Search</h3>
+  <p>Books are stored in a singly linked list. The catalogue lists ID, title, author, total and available copies; search matches any part of the title or author with <code>strstr()</code>. The librarian can add a book (at least one copy) and delete one only when no copy is lent out.</p>
+
+  <h3><span class="no">3.1.3</span>User Management</h3>
+  <p>The librarian registers Student or Staff accounts and lists all users. Deletion passes four safeguards, checked in order:</p>
+  <figure>
+    <svg viewBox="0 0 680 70" role="img" aria-label="User deletion checks">
+      <rect x="0" y="14" width="92" height="40" rx="6" class="bd"/><text x="46" y="31" class="t1w" text-anchor="middle">Delete</text><text x="46" y="45" class="t2w" text-anchor="middle">username</text>
+      <rect x="112" y="14" width="120" height="40" rx="6" class="b"/><text x="172" y="31" class="t1" text-anchor="middle">User exists?</text><text x="172" y="45" class="t2" text-anchor="middle">else “not found”</text>
+      <rect x="250" y="14" width="120" height="40" rx="6" class="b"/><text x="310" y="31" class="t1" text-anchor="middle">Not yourself?</text><text x="310" y="45" class="t2" text-anchor="middle">u ≠ currentUser</text>
+      <rect x="388" y="14" width="120" height="40" rx="6" class="b"/><text x="448" y="31" class="t1" text-anchor="middle">Not a librarian?</text><text x="448" y="45" class="t2" text-anchor="middle">role ≠ 3</text>
+      <rect x="526" y="14" width="154" height="40" rx="6" class="bs"/><text x="603" y="31" class="t1" text-anchor="middle">No books out?</text><text x="603" y="45" class="t2" text-anchor="middle">then deleteUserNode()</text>
+      <g class="ln"><path d="M92 34 H110" marker-end="url(#a)"/><path d="M232 34 H248" marker-end="url(#a)"/><path d="M370 34 H386" marker-end="url(#a)"/><path d="M508 34 H524" marker-end="url(#a)"/></g>
+    </svg>
+    <figcaption><b>Figure 3.1:</b> Safeguards applied before a user is deleted (<code>removeUser()</code>; duplicate usernames are also refused at registration)</figcaption>
+  </figure>
+
+  <h3><span class="no">3.1.4</span>Borrow Request Queue</h3>
+  <p>A student requests a book by ID. If the book exists, the request is added to the <strong>rear</strong> of a linked queue; staff always serve the <strong>front</strong>. Both operations are O(1) because the queue keeps a pointer to each end.</p>
+  <div class="two">
+<pre class="code"><span class="c">/* enqueue: link at the rear */</span>
+<span class="k">if</span> (queueRear == NULL) {
+    queueFront = node;
+    queueRear  = node;
+} <span class="k">else</span> {
+<span class="h">    queueRear-&gt;next = node;</span>
+<span class="h">    queueRear = node;</span>
+}</pre>
+<pre class="code"><span class="c">/* dequeue: unlink the front */</span>
+<span class="k">if</span> (queueFront == NULL) <span class="k">return</span> NULL;
+Request *node = queueFront;
+<span class="h">queueFront = queueFront-&gt;next;</span>
+<span class="k">if</span> (queueFront == NULL)
+    queueRear = NULL;
+<span class="k">return</span> node;</pre>
+  </div>
+  <div class="codecap"><b>Listing 3.2:</b> Queue operations (<code>request.c</code>)</div>
+
+  <h3><span class="no">3.1.5</span>Approval and Loan Management</h3>
+  <p>Staff process requests one by one from the front: approve, reject or stop. Availability is checked before dequeuing, so a request is never lost when no copy is free. One approval updates three structures — queue, loan list and report stack — as the sequence in Figure 3.2 shows.</p>
+<pre class="code"><span class="k">case</span> 1:                                         <span class="c">// approve</span>
+    <span class="k">if</span> (b == NULL || b-&gt;available == 0) { printf(<span class="s">"No copy available.\n"</span>); <span class="k">break</span>; }
+    r = dequeue();
+<span class="h">    b-&gt;available--;</span>
+<span class="h">    addLoan(nextLoanId, r-&gt;username, r-&gt;bookId, STATUS_BORROWED);</span>
+<span class="h">    pushReport(r-&gt;username, r-&gt;bookId, "BORROW");</span>
+    free(r);</pre>
+  <div class="codecap"><b>Listing 3.3:</b> Approving a request (<code>processRequests()</code>, <code>request.c</code>)</div>
+  <figure>
+    <svg viewBox="0 0 680 318" role="img" aria-label="Sequence diagram">
+      <g>
+        <rect x="10" y="2" width="100" height="24" rx="5" class="bd"/><text x="60" y="18" class="t1w" text-anchor="middle">Student</text>
+        <rect x="120" y="2" width="100" height="24" rx="5" class="b"/><text x="170" y="18" class="t1" text-anchor="middle">menu.c</text>
+        <rect x="230" y="2" width="100" height="24" rx="5" class="bs"/><text x="280" y="18" class="t1" text-anchor="middle">request.c</text>
+        <rect x="340" y="2" width="100" height="24" rx="5" class="bd"/><text x="390" y="18" class="t1w" text-anchor="middle">Staff</text>
+        <rect x="450" y="2" width="100" height="24" rx="5" class="b"/><text x="500" y="18" class="t1" text-anchor="middle">loan.c</text>
+        <rect x="560" y="2" width="110" height="24" rx="5" class="bs"/><text x="615" y="18" class="t1" text-anchor="middle">report.c</text>
+      </g>
+      <g class="ld"><path d="M60 26 V314 M170 26 V314 M280 26 V314 M390 26 V314 M500 26 V314 M615 26 V314"/></g>
+      <g class="tl"><text x="4" y="46">REQUEST</text><text x="4" y="142">APPROVE</text><text x="4" y="256">RETURN</text></g>
+      <path d="M0 132 H680 M0 246 H680" stroke="#e1e5e4"/>
+      <g class="ln">
+        <path d="M60 60 H168" marker-end="url(#a)"/><path d="M170 82 H278" marker-end="url(#a)"/>
+        <path d="M390 158 H172" marker-end="url(#a)"/><path d="M170 180 H278" marker-end="url(#a)"/>
+        <path d="M280 214 H498" marker-end="url(#a)"/><path d="M280 234 H613" marker-end="url(#a)"/>
+        <path d="M60 270 H168" marker-end="url(#a)"/><path d="M170 290 H498" marker-end="url(#a)"/><path d="M500 310 H613" marker-end="url(#a)"/>
+      </g>
+      <path d="M280 96 h26 v16 h-24" class="lg" marker-end="url(#g)"/><path d="M280 190 h26 v14 h-24" class="lg" marker-end="url(#g)"/>
+      <g class="halo">
+        <text x="66" y="55" class="tc">3 · Request a book</text><text x="176" y="77" class="tc">requestBook()</text><text x="312" y="108" class="tcg">enqueue() at rear</text>
+        <text x="200" y="153" class="tc">4 · Approve / reject</text><text x="176" y="175" class="tc">processRequests()</text><text x="312" y="199" class="tcg">dequeue() at front, available--</text>
+        <text x="420" y="211" class="tc">addLoan(BORROWED)</text><text x="506" y="229" class="tc">pushReport("BORROW")</text>
+        <text x="66" y="265" class="tc">6 · Return a book</text><text x="290" y="285" class="tc">returnBook(): status = RETURNED</text><text x="506" y="305" class="tc">pushReport("RETURN")</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 3.2:</b> Sequence of calls for request, approval and return (data is saved after every menu action)</figcaption>
+  </figure>
+
+  <h3><span class="no">3.1.6</span>Return Operation</h3>
+  <p>A student enters a loan ID from their own loan list. The return succeeds only if the loan belongs to that student and is still borrowed; then the status changes, the copy becomes available and a RETURN entry is pushed. A loan therefore moves through exactly two states:</p>
+  <figure>
+    <svg viewBox="0 0 680 56" role="img" aria-label="Loan states">
+      <circle cx="150" cy="26" r="6" fill="#2f3737"/>
+      <rect x="196" y="8" width="120" height="36" rx="18" class="bs"/><text x="256" y="30" class="tc" text-anchor="middle">BORROWED (1)</text>
+      <rect x="410" y="8" width="120" height="36" rx="18" class="bd"/><text x="470" y="30" class="tcw" text-anchor="middle">RETURNED (2)</text>
+      <path d="M156 26 H194" class="ln" marker-end="url(#a)"/><path d="M316 26 H408" class="ln" marker-end="url(#a)"/>
+      <text x="175" y="54" class="tl" text-anchor="middle">approved</text><text x="362" y="20" class="tl" text-anchor="middle">returnBook()</text>
+      <text x="362" y="54" class="tl" text-anchor="middle">owner only · once only</text>
+    </svg>
+    <figcaption><b>Figure 3.3:</b> Loan status transitions (<code>loan.c</code>)</figcaption>
+  </figure>
+
+  <h3><span class="no">3.1.7</span>Reports and Activity Log</h3>
+  <p>Every borrow and return is pushed onto a linked stack with username, book ID, action and time stamp, so the activity log reads newest-first. One counter, <code>countActions()</code>, filters the stack by user, book or action and powers all report figures.</p>
+  <div class="tcap"><b>Table 7.</b> Available reports</div>
+  <table class="t">
+    <tr><th style="width:24%">Report</th><th style="width:20%">Who</th><th>Contents</th></tr>
+    <tr><td class="k">Library summary</td><td>Staff, Librarian</td><td>Titles, copies, on shelf, borrowed out, users by role, pending requests, active loans, total borrows / returns</td></tr>
+    <tr><td class="k">Most borrowed</td><td>Staff, Librarian</td><td>Borrow count per book and the most popular title</td></tr>
+    <tr><td class="k">User report</td><td>All (students: own)</td><td>Borrowed, returned, held now, pending requests, personal activity</td></tr>
+    <tr><td class="k">Activity log</td><td>Staff, Librarian</td><td>Date, student, action, book — newest first</td></tr>
+  </table>
+
+  <h3><span class="no">3.1.8</span>File Handling</h3>
+  <p>Each structure is saved to its own text file, one record per line with fields separated by <code>|</code>. Files are loaded at start-up and rewritten after every change and on exit.</p>
+<pre class="code"><span class="c">books.txt     id|title|author|total|available       e.g.</span>  2|Data Structures in C|Reema Thareja|2|2
+<span class="c">users.txt     username|password|name|role           e.g.</span>  admin|admin123|Head Librarian|3
+<span class="c">requests.txt  id|username|bookId                   (front → rear)</span>
+<span class="c">loans.txt     id|username|bookId|status             (1 Borrowed, 2 Returned)</span>
+<span class="c">reports.txt   username|bookId|action|date           (top → bottom)</span></pre>
+  <div class="codecap"><b>Listing 3.4:</b> Record formats written by <code>saveAll()</code> (<code>file.c</code>)</div>
+
+  <h2><span class="no">3.2</span>Data Structures Used</h2>
+  <p>Five structs hold all program state (Figure 3.4). They reference each other by key — <code>bookId</code> and <code>username</code> — which the code resolves with <code>findBook()</code> and <code>findUser()</code>.</p>
+  <figure>
+    <svg viewBox="0 0 680 400" role="img" aria-label="Data model">
+      <rect x="10" y="110" width="172" height="148" rx="6" class="b"/><rect x="10" y="110" width="172" height="26" rx="6" class="bd"/>
+      <text x="22" y="127" class="t1w">Book</text><text x="170" y="127" class="tcw" text-anchor="end">bookHead</text>
+      <g class="tc"><text x="22" y="152">id</text><text x="22" y="172">title</text><text x="22" y="192">author</text><text x="22" y="212">total</text><text x="22" y="232">available</text><text x="22" y="252">next</text></g>
+      <g class="tl" text-anchor="end"><text x="172" y="152">int (key)</text><text x="172" y="172">char[100]</text><text x="172" y="192">char[60]</text><text x="172" y="212">int</text><text x="172" y="232">int</text><text x="172" y="252">Book *</text></g>
+      <rect x="498" y="110" width="172" height="128" rx="6" class="b"/><rect x="498" y="110" width="172" height="26" rx="6" class="bd"/>
+      <text x="510" y="127" class="t1w">User</text><text x="658" y="127" class="tcw" text-anchor="end">userHead</text>
+      <g class="tc"><text x="510" y="152">username</text><text x="510" y="172">password</text><text x="510" y="192">name</text><text x="510" y="212">role</text><text x="510" y="232">next</text></g>
+      <g class="tl" text-anchor="end"><text x="660" y="152">char[30] (key)</text><text x="660" y="172">char[30]</text><text x="660" y="192">char[60]</text><text x="660" y="212">1 / 2 / 3</text><text x="660" y="232">User *</text></g>
+      <rect x="254" y="10" width="172" height="108" rx="6" class="b"/><rect x="254" y="10" width="172" height="26" rx="6" class="bs"/>
+      <text x="266" y="27" class="t1">Request</text><text x="414" y="27" class="tcg" text-anchor="end">queueFront/Rear</text>
+      <g class="tc"><text x="266" y="52">id</text><text x="266" y="72">username</text><text x="266" y="92">bookId</text><text x="266" y="112">next</text></g>
+      <rect x="254" y="138" width="172" height="128" rx="6" class="b"/><rect x="254" y="138" width="172" height="26" rx="6" class="bd"/>
+      <text x="266" y="155" class="t1w">Loan</text><text x="414" y="155" class="tcw" text-anchor="end">loanHead</text>
+      <g class="tc"><text x="266" y="180">id</text><text x="266" y="200">username</text><text x="266" y="220">bookId</text><text x="266" y="240">status</text><text x="266" y="260">next</text></g>
+      <text x="414" y="240" class="tl" text-anchor="end">1 / 2</text>
+      <rect x="254" y="286" width="172" height="108" rx="6" class="b"/><rect x="254" y="286" width="172" height="26" rx="6" class="bs"/>
+      <text x="266" y="303" class="t1">Report</text><text x="414" y="303" class="tcg" text-anchor="end">reportTop</text>
+      <g class="tc"><text x="266" y="328">username</text><text x="266" y="348">bookId</text><text x="266" y="368">action</text><text x="266" y="388">date</text></g>
+      <g class="tl" text-anchor="end"><text x="414" y="368">BORROW / RETURN</text><text x="414" y="388">YYYY-MM-DD HH:MM</text></g>
+      <g class="lg"><path d="M254 88 C 214 88, 222 148, 184 148" marker-end="url(#g)"/><path d="M254 216 C 218 216, 222 148, 184 148" marker-end="url(#g)"/><path d="M254 344 C 210 344, 226 148, 184 148" marker-end="url(#g)"/></g>
+      <g class="ln" style="stroke:#9aa2a1"><path d="M426 68 C 466 68, 458 148, 496 148" marker-end="url(#m)"/><path d="M426 196 C 462 196, 458 148, 496 148" marker-end="url(#m)"/><path d="M426 324 C 470 324, 456 148, 496 148" marker-end="url(#m)"/></g>
+      <text x="10" y="280" class="tlg">bookId → Book.id</text><text x="498" y="258" class="tl">username → User.username</text>
+    </svg>
+    <figcaption><b>Figure 3.4:</b> The five record structures and their key references (<code>library.h</code>)</figcaption>
+  </figure>
+
+  <h3><span class="no">3.2.1</span>Singly Linked List</h3>
+  <p>Each node stores data and a <code>next</code> pointer; the last node points to NULL. SLMS uses this for <strong>books</strong>, <strong>users</strong> and <strong>loans</strong> because records are added and removed at run time. Traversal and search walk from the head; insertion walks to the tail so records keep their order; deletion relinks the previous node and frees the target.</p>
+  <figure>
+    <svg viewBox="0 0 680 128" role="img" aria-label="Book linked list">
+      <rect x="0" y="40" width="72" height="28" rx="14" class="bd"/><text x="36" y="58" class="tcw" text-anchor="middle">bookHead</text>
+      <path d="M72 54 H96" class="ln" marker-end="url(#a)"/>
+      <rect x="98" y="24" width="150" height="60" rx="6" class="b"/><line x1="214" y1="24" x2="214" y2="84" stroke="#2f3737"/>
+      <text x="108" y="41" class="tcg">id 1 · 3/3</text><text x="108" y="58" class="t1">C Programming…</text><text x="108" y="73" class="t2">Kernighan &amp; Ritchie</text><circle cx="231" cy="54" r="3.5" fill="#2f3737"/>
+      <path d="M234 54 H284" class="ln" marker-end="url(#a)"/>
+      <rect x="286" y="24" width="150" height="60" rx="6" class="b"/><line x1="402" y1="24" x2="402" y2="84" stroke="#2f3737"/>
+      <text x="296" y="41" class="tcg">id 2 · 2/2</text><text x="296" y="58" class="t1">Data Structures in C</text><text x="296" y="73" class="t2">Reema Thareja</text><circle cx="419" cy="54" r="3.5" fill="#2f3737"/>
+      <path d="M422 54 H472" class="ln" marker-end="url(#a)"/>
+      <rect x="474" y="24" width="150" height="60" rx="6" class="b"/><line x1="590" y1="24" x2="590" y2="84" stroke="#2f3737"/>
+      <text x="484" y="41" class="tcg">id 3 · 4/4</text><text x="484" y="58" class="t1">Let Us C</text><text x="484" y="73" class="t2">Yashavant Kanetkar</text><circle cx="607" cy="54" r="3.5" fill="#2f3737"/>
+      <path d="M610 54 H640" class="ln" marker-end="url(#a)"/><text x="644" y="58" class="tc">NULL</text>
+      <text x="98" y="14" class="tl">data (id · available/total · title · author)</text><text x="231" y="98" class="tl" text-anchor="middle">next</text>
+      <path d="M572 114 H612 q14 0 14 -14 V90" class="lg" stroke-dasharray="4 3" marker-end="url(#g)"/>
+      <text x="566" y="117" class="tlg" text-anchor="end">addBook(): walk to the tail, link the new node here</text>
+    </svg>
+    <figcaption><b>Figure 3.5:</b> The book list as created on first run by <code>createDefaultData()</code></figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h3><span class="no">3.2.2</span>Queue (Linked Queue)</h3>
+      <p>First-in, first-out. <code>queueFront</code> and <code>queueRear</code> give direct access to both ends: requests join at the rear and are served from the front, which keeps request handling fair and predictable.</p>
+    </div>
+    <div>
+      <h3><span class="no">3.2.3</span>Stack (Linked Stack)</h3>
+      <p>Last-in, first-out. <code>reportTop</code> points to the newest BORROW / RETURN entry. Each push links the new node above the old top, so reading from the top gives a newest-first log.</p>
+    </div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 680 176" role="img" aria-label="Queue and stack">
+      <text x="0" y="10" class="tl">REQUEST QUEUE (FIFO)</text>
+      <rect x="0" y="34" width="62" height="24" rx="12" class="bd"/><text x="31" y="50" class="tcw" text-anchor="middle">front</text><path d="M31 58 V82" class="ln" marker-end="url(#a)"/>
+      <rect x="228" y="34" width="62" height="24" rx="12" class="bd"/><text x="259" y="50" class="tcw" text-anchor="middle">rear</text><path d="M271 58 V82" class="ln" marker-end="url(#a)"/>
+      <rect x="0" y="84" width="86" height="44" rx="6" class="bs"/><text x="10" y="102" class="t1">Request 1</text><text x="10" y="117" class="t2">oldest</text>
+      <path d="M86 106 H112" class="ln" marker-end="url(#a)"/>
+      <rect x="114" y="84" width="86" height="44" rx="6" class="b"/><text x="124" y="102" class="t1">Request 2</text><text x="124" y="117" class="t2">user · bookId</text>
+      <path d="M200 106 H226" class="ln" marker-end="url(#a)"/>
+      <rect x="228" y="84" width="86" height="44" rx="6" class="b"/><text x="238" y="102" class="t1">Request 3</text><text x="238" y="117" class="t2">newest</text>
+      <path d="M314 106 H334" class="ln" marker-end="url(#a)"/><text x="338" y="110" class="tc">NULL</text>
+      <text x="0" y="152" class="tlg">← dequeue(): staff approve / reject</text><text x="372" y="168" class="tlg" text-anchor="end">enqueue(): student request →</text>
+      <path d="M396 6 V172" stroke="#e1e5e4"/>
+      <text x="420" y="10" class="tl">REPORT STACK (LIFO)</text>
+      <rect x="420" y="28" width="74" height="24" rx="12" class="bd"/><text x="457" y="44" class="tcw" text-anchor="middle">reportTop</text>
+      <path d="M494 40 H514" class="ln" marker-end="url(#a)"/>
+      <rect x="516" y="24" width="164" height="32" rx="5" class="bs"/><text x="526" y="38" class="t1">RETURN</text><text x="526" y="50" class="t2">newest · user · book · date</text>
+      <rect x="516" y="60" width="164" height="32" rx="5" class="b"/><text x="526" y="74" class="t1">BORROW</text><text x="526" y="86" class="t2">user · book · date</text>
+      <rect x="516" y="96" width="164" height="32" rx="5" class="b"/><text x="526" y="110" class="t1">BORROW</text><text x="526" y="122" class="t2">older</text>
+      <rect x="516" y="132" width="164" height="20" rx="5" class="bg"/><text x="598" y="146" class="tc" text-anchor="middle">NULL</text>
+      <path d="M440 96 q0 -30 70 -42" class="lg" marker-end="url(#g)"/><text x="420" y="112" class="tlg">pushReport()</text>
+      <text x="420" y="170" class="tlg">showActivityLog(): read from the top</text>
+    </svg>
+    <figcaption><b>Figure 3.6:</b> Request queue (left) and activity stack (right); entries are illustrative</figcaption>
+  </figure>
+
+  <h3><span class="no">3.2.4</span>Doubly Linked List and Tree – Course Concepts</h3>
+  <p>These two structures are <strong>not part of the current SLMS code</strong>; they are shown as CSE124 concepts and possible future improvements. A doubly linked list adds a <code>prev</code> pointer for two-way traversal; a binary search tree keyed by book ID could replace sequential search.</p>
+  <figure>
+    <svg viewBox="0 0 680 120" role="img" aria-label="Doubly linked list and BST concepts">
+      <text x="0" y="10" class="tl">DOUBLY LINKED LIST (concept)</text>
+      <g>
+        <rect x="0" y="40" width="90" height="36" rx="6" class="b"/><text x="45" y="62" class="t1" text-anchor="middle">Book 1</text>
+        <rect x="120" y="40" width="90" height="36" rx="6" class="b"/><text x="165" y="62" class="t1" text-anchor="middle">Book 2</text>
+        <rect x="240" y="40" width="90" height="36" rx="6" class="b"/><text x="285" y="62" class="t1" text-anchor="middle">Book 3</text>
+        <g class="ln"><path d="M90 52 H118" marker-end="url(#a)"/><path d="M210 52 H238" marker-end="url(#a)"/></g>
+        <g class="lg"><path d="M120 66 H92" marker-end="url(#g)"/><path d="M240 66 H212" marker-end="url(#g)"/></g>
+        <text x="104" y="96" class="tl" text-anchor="middle">next →</text><text x="104" y="108" class="tlg" text-anchor="middle">← prev</text>
+      </g>
+      <path d="M362 6 V116" stroke="#e1e5e4"/>
+      <text x="386" y="10" class="tl">BINARY SEARCH TREE BY BOOK ID (concept)</text>
+      <g>
+        <circle cx="530" cy="34" r="15" class="bs"/><text x="530" y="38" class="tc" text-anchor="middle">20</text>
+        <circle cx="470" cy="74" r="15" class="b"/><text x="470" y="78" class="tc" text-anchor="middle">10</text>
+        <circle cx="590" cy="74" r="15" class="b"/><text x="590" y="78" class="tc" text-anchor="middle">30</text>
+        <circle cx="436" cy="108" r="11" class="bg"/><text x="436" y="111" class="tc" style="font-size:7.5px" text-anchor="middle">5</text>
+        <circle cx="504" cy="108" r="11" class="bg"/><text x="504" y="111" class="tc" style="font-size:7.5px" text-anchor="middle">15</text>
+        <g class="ln"><path d="M519 45 L481 63"/><path d="M541 45 L579 63"/><path d="M462 87 L443 99"/><path d="M478 87 L497 99"/></g>
+        <text x="620" y="40" class="tl">smaller → left</text><text x="620" y="52" class="tl">larger → right</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 3.7:</b> Course concepts not implemented in SLMS — doubly linked list and BST (keys illustrative)</figcaption>
+  </figure>
+
+  <h2><span class="no">3.3</span>Performance Analysis</h2>
+  <p>The costs below are theoretical, where <em>n</em> is the number of records in a structure; no execution-time or memory benchmark was measured. Queue and stack operations are constant-time; anything that must search or scan a list is linear.</p>
+  <div class="tcap"><b>Table 8.</b> Expected time complexity of the main operations</div>
+  <table class="t">
+    <tr><th style="width:46%">Operation</th><th style="width:12%">Cost</th><th>Reason</th></tr>
+    <tr><td>Linked list — traversal / display</td><td class="on">O(n)</td><td>Every node is visited</td></tr>
+    <tr><td>Linked list — search (<code>findBook</code>, <code>findUser</code>, <code>findLoan</code>)</td><td class="on">O(n)</td><td>Sequential scan</td></tr>
+    <tr><td>Linked list — insertion (<code>addBook</code>, <code>addUser</code>, <code>addLoan</code>)</td><td class="on">O(n)</td><td>Walks to the last node first</td></tr>
+    <tr><td>Linked list — deletion by key</td><td class="on">O(n)</td><td>Target must be found first</td></tr>
+    <tr><td>Queue — enqueue / dequeue</td><td class="o1">O(1)</td><td>Direct rear / front pointers</td></tr>
+    <tr><td>Stack — push</td><td class="o1">O(1)</td><td>New node placed on top</td></tr>
+    <tr><td>Report counts and summary</td><td class="on">O(n)</td><td>One scan per count</td></tr>
+    <tr><td>File save / load</td><td class="on">O(n)</td><td>Every record written or read</td></tr>
+  </table>
+  <p>Memory grows with the number of stored records; each node is allocated with <code>malloc</code> and carries one extra pointer, and every save rewrites the relevant file.</p>
+
+  <h2><span class="no">3.4</span>Results and Discussion</h2>
+  <p>The Project Showcase records a demonstration session dated 07 December 2026. Table 9 summarises the observed outcomes.</p>
+  <div class="tcap"><b>Table 9.</b> Demonstrated test results</div>
+  <table class="t">
+    <tr><th style="width:18%">Test</th><th style="width:33%">Input / action</th><th>Observed result</th><th style="width:7%"></th></tr>
+    <tr><td class="k">Login</td><td>Librarian, first-run account</td><td>Welcome message and Librarian menu</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Invalid login</td><td>Incorrect password</td><td>Wrong-credentials message; can retry</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Register users</td><td>One Student, one Staff</td><td>Both appear in the user list</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Add book</td><td>Title, author, 2 copies</td><td>Added with a new book ID</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Search</td><td>Keyword “Data”</td><td><em>Data Structures in C</em> with availability</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Request book</td><td>Student requests book ID 2</td><td>Request added to the queue</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Approve</td><td>Staff approves oldest request</td><td>Book borrowed; loan created</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Return</td><td>Student enters loan ID</td><td>Loan status changes to Returned</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Personal report</td><td>Student opens My Report</td><td>Borrowed, returned, held, pending, activity</td><td class="ok">✓</td></tr>
+    <tr><td class="k">Library reports</td><td>Staff opens Reports</td><td>Summary, most borrowed, user report, activity log</td><td class="ok">✓</td></tr>
+  </table>
+  <p><strong>Discussion.</strong> The workflow is connected across all three roles. The queue separates a request from the actual loan so staff approve before a book is issued, and loan records with available-copy counts keep borrowed and returned books consistent. The showcase also documents validation for invalid login, duplicate usernames, deleting users with books out, deleting books with copies lent, and invalid copy counts. These are demonstration observations, not a performance benchmark.</p>
+</div>
+
+<!-- ======================= CHAPTER 4 ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">CHAPTER 4: ENGINEERING STANDARDS AND MAPPING</h1><div class="bar"></div>
+  <p class="chintro">This chapter covers social and environmental considerations, project management, the Complex Engineering Problem attributes EP1, EP2 and EP6, and course-outcome achievement.</p>
+
+  <h2><span class="no">4.1</span>Impact on Society, Environment and Sustainability</h2>
+  <h3><span class="no">4.1.1</span>Impact on Life and Society</h3>
+  <p>Students can find books and track requests without searching manual registers, and staff can review requests in order and check current loans, giving a small library more organised information handling.</p>
+  <h3><span class="no">4.1.2</span>Environmental and Sustainability Considerations</h3>
+  <p>Digital records can reduce repeated paper entries and printed lists, and dynamic structures use memory only as records are added. Long-term use still needs responsible memory management, reliable storage, backups and maintenance.</p>
+  <h3><span class="no">4.1.3</span>Ethical and Privacy Considerations</h3>
+  <p>Credentials and borrowing data should be accessible only to authorised users; role-based menus give a basic separation. Passwords are currently stored as plain text in <code>users.txt</code>, so a real deployment would need hashing, stronger access control, backup policies and privacy safeguards.</p>
+
+  <h2><span class="no">4.2</span>Project Management and Teamwork</h2>
+  <p>Work was divided by source file (Figure 4.1), developed in parallel, and integrated through the shared repository. The team then tested the full user journey together and prepared the report and presentation.</p>
+  <figure>
+    <svg viewBox="0 0 680 196" role="img" aria-label="Team to module mapping">
+      <g>
+        <rect x="0" y="4" width="200" height="32" rx="6" class="bd"/><text x="12" y="19" class="t1w">Md. Abir Hossain</text><text x="12" y="30" class="t2w">261-15-001 · 20%</text>
+        <rect x="0" y="44" width="200" height="32" rx="6" class="bd"/><text x="12" y="59" class="t1w">Umma Amina</text><text x="12" y="70" class="t2w">261-15-114 · 20%</text>
+        <rect x="0" y="84" width="200" height="32" rx="6" class="bd"/><text x="12" y="99" class="t1w">Anika Akter Mim</text><text x="12" y="110" class="t2w">261-15-099 · 20%</text>
+        <rect x="0" y="124" width="200" height="32" rx="6" class="bd"/><text x="12" y="139" class="t1w">Marzia Mehek Ardi</text><text x="12" y="150" class="t2w">261-15-519 · 20%</text>
+        <rect x="0" y="164" width="200" height="32" rx="6" class="bd"/><text x="12" y="179" class="t1w">Touhidul Islam</text><text x="12" y="190" class="t2w">261-15-377 · 20%</text>
+      </g>
+      <g class="lg"><path d="M200 20 H238" marker-end="url(#g)"/><path d="M200 60 H238" marker-end="url(#g)"/><path d="M200 100 H238" marker-end="url(#g)"/><path d="M200 140 H238" marker-end="url(#g)"/><path d="M200 180 H238" marker-end="url(#g)"/></g>
+      <g>
+        <rect x="240" y="4" width="160" height="32" rx="6" class="bs"/><text x="252" y="24" class="tc">library.h · book.c · user.c</text>
+        <rect x="240" y="44" width="160" height="32" rx="6" class="bs"/><text x="252" y="64" class="tc">request.c</text>
+        <rect x="240" y="84" width="160" height="32" rx="6" class="bs"/><text x="252" y="104" class="tc">loan.c · history.c → report.c</text>
+        <rect x="240" y="124" width="160" height="32" rx="6" class="bs"/><text x="252" y="144" class="tc">menu.c</text>
+        <rect x="240" y="164" width="160" height="32" rx="6" class="bs"/><text x="252" y="184" class="tc">main.c · file.c</text>
+      </g>
+      <g class="t2">
+        <text x="414" y="17">Shared types; book list and search; user list,</text><text x="414" y="29">login; final integration in src/ and repository</text>
+        <text x="414" y="57">Request queue (enqueue / dequeue), student</text><text x="414" y="69">request, staff approval or rejection</text>
+        <text x="414" y="97">Loans, active-loan check, return; activity</text><text x="414" y="109">stack, which became the reports module</text>
+        <text x="414" y="137">Student, Staff and Librarian menus, linking</text><text x="414" y="149">each choice to its function</text>
+        <text x="414" y="177">Start-up, Login / Exit, save on exit; file</text><text x="414" y="189">save / load; default admin and sample books</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 4.1:</b> Team members, assigned files and responsibilities (source: <code>starter/README.md</code> and the “Done by” line in each starter file; equal 20% shares)</figcaption>
+  </figure>
+
+  <h2><span class="no">4.3</span>Complex Engineering Problem (EP1, EP2 and EP6)</h2>
+  <p>The official CSE124 outline maps CO1 to EP1 and CO2 to EP2 and EP6. Figure 4.2 summarises how each attribute appears in SLMS; the subsections give the detail.</p>
+  <figure>
+    <svg viewBox="0 0 680 92" role="img" aria-label="CO to EP mapping">
+      <rect x="0" y="6" width="90" height="34" rx="6" class="bd"/><text x="45" y="27" class="t1w" text-anchor="middle">CO1</text>
+      <rect x="0" y="52" width="90" height="34" rx="6" class="bd"/><text x="45" y="73" class="t1w" text-anchor="middle">CO2</text>
+      <rect x="130" y="0" width="176" height="46" rx="6" class="bs"/><text x="142" y="18" class="t1">EP1 · Depth of knowledge</text><text x="142" y="33" class="t2">C, pointers, memory, ADT choice</text>
+      <rect x="318" y="46" width="176" height="46" rx="6" class="bs"/><text x="330" y="64" class="t1">EP2 · Conflicting requirements</text><text x="330" y="79" class="t2">speed vs memory, order vs control</text>
+      <rect x="504" y="46" width="176" height="46" rx="6" class="bs"/><text x="516" y="64" class="t1">EP6 · Stakeholders</text><text x="516" y="79" class="t2">student, staff, librarian needs</text>
+      <g class="ln"><path d="M90 23 H128" marker-end="url(#a)"/><path d="M90 69 H316" marker-end="url(#a)"/><path d="M290 69 V40 H592 V44" marker-end="url(#a)"/></g>
+    </svg>
+    <figcaption><b>Figure 4.2:</b> Course outcomes mapped to Complex Engineering Problem attributes</figcaption>
+  </figure>
+  <h3><span class="no">4.3.1</span>EP1 – Depth of Knowledge Required</h3>
+  <ul>
+    <li>C fundamentals — structs, pointers, dynamic memory and linked nodes — to hold books, users and loans.</li>
+    <li>Understanding of list, queue and stack behaviour to choose the right structure for each operation.</li>
+    <li>Applying them to connected operations (request, FIFO processing, loan, return, reporting) while keeping data consistent.</li>
+  </ul>
+  <h3><span class="no">4.3.2</span>EP2 – Range of Conflicting Requirements</h3>
+  <ul>
+    <li>Quick catalogue access vs responsible memory use — lists are dynamic but search is sequential.</li>
+    <li>Fair, predictable order vs staff control and never issuing unavailable copies — the FIFO queue gives order, availability checks give correctness.</li>
+    <li>Useful reports and persistent records vs simplicity and maintainability.</li>
+  </ul>
+  <h3><span class="no">4.3.3</span>EP6 – Extent of Stakeholder Involvement and Conflicting Requirements</h3>
+  <ul>
+    <li>Students need easy browsing, requests and returns; staff need a clear queue and loan view; the librarian needs administrative control.</li>
+    <li>Records must stay consistent under different permissions — students return only their own loans; only the librarian manages users and books.</li>
+    <li>These needs shaped the menus, validation rules, report contents and borrowing workflow.</li>
+  </ul>
+
+  <h2><span class="no">4.4</span>Course Outcome Achievement</h2>
+  <div class="tcap"><b>Table 10.</b> Course outcome achievement</div>
+  <table class="t">
+    <tr><th style="width:9%">CO</th><th>How SLMS relates to the outcome</th><th style="width:36%">Evidence to attach / verify</th></tr>
+    <tr><td class="k">CO1</td><td>Selects linked lists, a queue and a stack for different record-management tasks, considering dynamic storage, operation costs and data consistency.</td><td>Source for the book / user / loan lists, request queue and report stack; complexity analysis; memory-handling review.</td></tr>
+    <tr><td class="k">CO2</td><td>Uses abstract data types and modern programming tools to implement and test a practical library workflow for students, staff and the librarian.</td><td>C source files, build evidence, test cases, role menus, request and loan workflow, report outputs.</td></tr>
+    <tr><td class="k">CO4</td><td></td><td></td></tr>
+  </table>
+</div>
+
+<!-- ======================= CHAPTER 5 ======================= -->
+<div class="sheet chapter">
+  <h1 class="ch">CHAPTER 5: CONCLUSION</h1><div class="bar"></div>
+  <p class="chintro">This chapter summarises the project, states the prototype’s limitations and suggests improvements.</p>
+
+  <h2><span class="no">5.1</span>Summary</h2>
+  <p>SLMS is a C console application that manages a small library through Student, Staff and Librarian roles, covering login, catalogue search, administration, requests, approval, loans, returns and reports. Linked lists hold dynamic records, the queue keeps request processing first-in, first-out, the stack gives a newest-first activity log, and text files provide persistence. The showcase demonstrates the end-to-end workflow and its validation rules.</p>
+
+  <h2><span class="no">5.2</span>Limitations</h2>
+  <ul>
+    <li>A console-based academic prototype, not a deployed multi-branch library platform.</li>
+    <li>Searching books, users and loans is sequential (O(n)); no doubly linked list or tree is implemented.</li>
+    <li>The showcase demonstrates workflows but gives no measured execution-time or memory benchmarks.</li>
+    <li>Text files suit a small demonstration; a larger system needs a database and stronger recovery.</li>
+    <li>Passwords are stored as plain text; production-level security and access auditing need more work.</li>
+  </ul>
+  <h2><span class="no">5.3</span>Future Work</h2>
+  <ul>
+    <li>A database backend for larger datasets and stronger data management.</li>
+    <li>Hashed passwords and stronger authentication and authorisation.</li>
+    <li>Backup, restore and recovery for persistent records.</li>
+    <li>Better input validation and interface accessibility.</li>
+    <li>Measured execution time and memory use with documented datasets and repeatable tests.</li>
+    <li>A tree-based index (e.g. a BST keyed by book ID) for faster search as the catalogue grows.</li>
+    <li>More detailed reports, search filters and circulation statistics.</li>
+  </ul>
+
+  <h2>REFERENCES</h2>
+  <ol style="padding-left:7mm;font-size:9.3pt">
+    <li>Daffodil International University, “CSE124: Data Structure Lab Course Outline,” Version 1, Summer 2026.</li>
+    <li>0xdevabir, “SLMS: Smart Library Management System (C, Data Structure Lab),” GitHub repository. https://github.com/0xdevabir/SLMS (accessed 07 December 2026).</li>
+    <li>0xdevabir, “SLMS Project Showcase,” project showcase document, December 2026.</li>
+    <li>Daffodil International University, “CSE Lab Project Report Template,” Word template.</li>
+    <li>Y. P. Kanetkar, <em>Data Structures Through C</em>, 2nd ed., BPB Publications, 2019.</li>
+    <li>R. Thareja, <em>Data Structures Using C</em>, 2nd ed., Oxford University Press, 2019.</li>
+  </ol>
+</div>
+</body>
+</html>
